@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scorecard thresholds check</title>
+<meta name="description" content="How much the definition of a weak dependency changes inherited supply chain risk results, across npm, PyPI and crates.io.">
+<meta property="og:title" content="Scorecard thresholds check">
+<meta property="og:description" content="The same OpenSSF BEAR question answered under 29 definitions of a weak dependency, across npm, PyPI and crates.io.">
+<meta property="og:image" content="__SITE_URL__og-image.png">
+<meta property="og:url" content="__SITE_URL__">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#172c45">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #172c45; --ice: #e9f0f5; --paper: #f6f9fb; --card: #ffffff; --ink: #142235; --ink-2: #4a5a6c;
+  --line: #d9e3eb; --accent: #ff693d; --blue: #2a78d6;
+  --npm: #e0533d; --pypi: #2a78d6; --cargo: #b07a2a; --all: #142235; --muted: #aab8c6;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--blue); text-underline-offset: 3px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+header.hero { position: relative; overflow: hidden; background: radial-gradient(1200px 500px at 85% -10%, #24476f 0%, transparent 60%), radial-gradient(900px 400px at 0% 120%, #1d3a5c 0%, transparent 55%), var(--navy); color: var(--ice); padding: 56px 0 72px; }
+header.hero::after { content: ""; position: absolute; inset: 0; opacity: .08; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #9fb4c9; margin: 0 0 14px; }
+h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(30px, 5vw, 48px); line-height: 1.1; margin: 0 0 16px; max-width: 840px; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { font-size: 18px; color: #c9d6e3; max-width: 740px; margin: 0 0 28px; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-weight: 500; font-size: 15px; text-decoration: none; border: 1px solid rgba(233,240,245,.25); color: var(--ice); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #1a1208; }
+.btn:hover { filter: brightness(1.08); }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: -40px; position: relative; z-index: 1; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(20,34,53,.04); }
+.stat b { display: block; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 600; line-height: 1.1; }
+.stat span { color: var(--ink-2); font-size: 14px; }
+
+section { padding: 48px 0 8px; }
+h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.2; margin: 0 0 6px; }
+.sub { color: var(--ink-2); margin: 0 0 20px; max-width: 760px; }
+
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.card .k { font-size: 13px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; }
+.card .big { font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.15; margin: 0 0 6px; }
+.card .big .vs { color: var(--ink-2); font-weight: 500; font-size: 18px; }
+.card .big .hi { color: var(--accent); }
+.card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.card.wide { grid-column: 1 / -1; border-left: 4px solid var(--accent); }
+
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.toggles { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font: 500 14px Inter, system-ui, sans-serif; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.toggle .sw { width: 10px; height: 10px; border-radius: 50%; }
+.toggle[aria-pressed="false"] { opacity: .45; }
+.toggle:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+#curve { width: 100%; height: auto; display: block; }
+#curve text { font: 12px Inter, system-ui, sans-serif; fill: var(--ink-2); }
+#curve .grid { stroke: var(--line); }
+#curve .hit { fill: transparent; cursor: crosshair; }
+#curve .hit:hover + .guide, #curve .hit:focus + .guide { opacity: 1; }
+#curve .guide { stroke: var(--navy); stroke-dasharray: 3 3; opacity: 0; }
+
+.dots { display: grid; gap: 12px; }
+.dot-row { display: grid; grid-template-columns: 190px 1fr 170px; align-items: center; gap: 12px; }
+.dot-row .name { font-weight: 500; text-align: right; font-size: 15px; }
+.track { position: relative; height: 18px; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--line) calc(25% - 1px) 25%); border-radius: 4px; }
+.ci { position: absolute; top: 8px; height: 3px; background: var(--blue); border-radius: 2px; }
+.pt { position: absolute; top: 3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--blue); border: 2px solid var(--card); }
+.dot-row.nodata .ci, .dot-row.nodata .pt { background: var(--muted); }
+.dot-row.nodata .name { color: var(--ink-2); }
+.dot-row .val { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 14px; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-left: 6px; background: #eef2f6; color: var(--ink-2); }
+.tag.warn { background: #fff1ea; color: #b4441f; }
+.axis { display: grid; grid-template-columns: 190px 1fr 170px; gap: 12px; font-size: 12px; color: var(--ink-2); }
+.axis .ticks { display: flex; justify-content: space-between; }
+
+.tip { position: fixed; pointer-events: none; background: var(--navy); color: var(--ice); padding: 8px 10px; border-radius: 8px; font-size: 13px; line-height: 1.45; box-shadow: 0 6px 20px rgba(15,31,51,.25); opacity: 0; transition: opacity .12s ease-out; z-index: 10; max-width: 280px; }
+
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cols .card h3 { font-size: 16px; margin: 0 0 8px; }
+.cols .card ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 15px; }
+details.panel summary { cursor: pointer; font-weight: 600; }
+.table-wrap { overflow-x: auto; margin-top: 14px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-table th, .data-table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.data-table td:not(:first-child), .data-table th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table tr.group td { font-weight: 600; color: var(--ink-2); background: var(--paper); text-transform: uppercase; font-size: 12px; letter-spacing: .06em; }
+.downloads { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.downloads a { font-size: 14px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; background: var(--card); }
+footer { margin: 48px 0 0; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px; }
+footer p { margin: 0 0 6px; }
+
+@media (max-width: 760px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .cards, .cols { grid-template-columns: 1fr; }
+  .dot-row, .axis { grid-template-columns: 112px 1fr 70px; }
+  .dot-row .name { font-size: 13px; }
+  .dot-row .val .tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tip { transition: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">OpenSSF BEAR · inherited supply chain risk</p>
+    <h1>Do well-scored projects inherit weak dependencies? <em>It depends on what "weak" means.</em></h1>
+    <p class="lede">The same question, answered under 29 definitions of a weak dependency on one sample: the most depended-on packages in npm, PyPI and crates.io, with deps.dev, the OpenSSF Scorecard API and OSV, collected on __DATE__.</p>
+    <div class="hero-links">
+      <a class="btn primary" href="#findings">See the findings</a>
+      <a class="btn" href="__REPO_URL__">Code and data on GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <section id="findings">
+    <h2>Findings</h2>
+    <p class="sub">A root is well-scored at an overall Scorecard score of 7 or more. Shares are of well-scored roots with at least one weak direct or transitive dependency, with 95% Wilson intervals.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section>
+    <h2>The overall score cut-off</h2>
+    <p class="sub">Each point is the share of well-scored roots with a dependency below that overall score. The band is the 95% interval for all ecosystems. Hover or focus a cut-off for the numbers.</p>
+    <div class="panel">
+      <div class="toggles" id="toggles"></div>
+      <svg id="curve" viewBox="0 0 960 400" role="img" aria-label="Share of well-scored roots with a weak dependency for each overall Scorecard cut-off, per ecosystem"></svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>One Scorecard check at a time</h2>
+    <p class="sub">Weak here means one check scored 0-4 out of 10. Grey rows are checks the public Scorecard API returns for few dependencies, so a low share there means missing data, not low risk. The overlap tag shows how many of the same packages "overall below 4" flags (Jaccard).</p>
+    <div class="panel">
+      <div class="axis"><span></span><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Suggestion for the study</h2>
+    <div class="card wide"><p>Report a few definitions side by side instead of one number: overall score below 4, Maintained low, Code-Review low, and known OSV vulnerabilities in the exact version used. Show them per ecosystem with intervals, and publish how many dependencies each check has data for.</p></div>
+  </section>
+
+  <section>
+    <h2>All results</h2>
+    <details class="panel">
+      <summary>Every definition by ecosystem (share and 95% interval)</summary>
+      <div class="table-wrap"><table class="data-table" id="table"></table></div>
+    </details>
+    <div class="downloads">
+      <a href="__REPO_URL__/blob/main/data/results.csv">results.csv</a>
+      <a href="__REPO_URL__/blob/main/data/dependencies.csv">dependencies.csv</a>
+      <a href="__REPO_URL__/blob/main/data/roots.csv">roots.csv</a>
+      <a href="__REPO_URL__/blob/main/results.md">results.md</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Method and limits</h2>
+    <div class="cols">
+      <div class="card"><h3>Sample</h3><ul><li>The 50 most depended-on packages per ecosystem (ecosyste.ms), the same sample as the check map.</li><li>The newest stable release with a deps.dev dependency graph.</li><li id="skipped"></li></ul></div>
+      <div class="card"><h3>Data</h3><ul><li>Direct and transitive dependencies from deps.dev.</li><li>Latest result per GitHub repo from the public Scorecard API.</li><li>OSV for the exact version used.</li><li>No Scorecard result, or a check that is missing or -1, counts as no data, never as weak.</li></ul></div>
+      <div class="card"><h3>Limits</h3><ul><li id="wellnote"></li><li>Release graphs, not lockfiles: what a fresh install gets today.</li><li>Go is left out: deps.dev has no Go dependency graphs.</li></ul></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Part of the OpenSSF BEAR study on inherited supply chain risk. Companion study: <a href="https://bhuvan-somisetty.github.io/scorecard-check-map/">Scorecard check map</a> (which checks are low most often, and where help is cheap).</p>
+    <p>Rerun <code>python thresholds.py</code> to rebuild every number, chart and this page. By <a href="https://github.com/bhuvan-somisetty">Bhuvan Somisetty</a>.</p>
+  </footer>
+</main>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+const D = __DATA__;
+const NAMES = {NPM: "npm", PYPI: "PyPI", CARGO: "crates.io", ALL: "All"};
+const COLORS = {NPM: "var(--npm)", PYPI: "var(--pypi)", CARGO: "var(--cargo)", ALL: "var(--all)"};
+const pct = x => Math.round(100 * x) + "%";
+const iv = r => `${Math.round(100 * r.lo)}-${Math.round(100 * r.hi)}%`;
+const tip = document.getElementById("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; const r = e.target.getBoundingClientRect(); tip.style.left = Math.min(window.innerWidth - 290, (e.clientX || r.left + r.width / 2) + 14) + "px"; tip.style.top = ((e.clientY || r.top) + 14) + "px"; }
+function hideTip() { tip.style.opacity = 0; }
+
+document.getElementById("stats").innerHTML = [
+  [D.roots, `roots in npm, PyPI and crates.io`],
+  [D.well, `well-scored roots (overall 7 or more)`],
+  [D.deps.toLocaleString(), `unique dependency versions`],
+  [D.defs, `definitions of a weak dependency`],
+].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+const ov = t => D.overall.ALL.find(r => r.t === t);
+const eco = (e, t) => D.overall[e] && D.overall[e].find(r => r.t === t);
+const chk = n => D.checks.find(c => c.name === n);
+const lowData = D.checks.filter(c => c.coverage !== null && c.coverage <= 0.15).map(c => c.name);
+const cards = [
+  ["The cut-off moves the answer", `<span class="hi">${pct(ov(3).share)}</span> <span class="vs">to</span> <span class="hi">${pct(ov(9).share)}</span>`,
+   `Well-scored roots with a weak dependency: ${pct(ov(3).share)} at "overall below 3", ${pct(ov(4).share)} below 4, ${pct(ov(5).share)} below 5 and ${pct(ov(9).share)} below 9.`],
+  ["One cut-off hides ecosystem differences", `npm <span class="hi">${pct(eco("NPM", 3).share)}</span> <span class="vs">vs PyPI</span> ${pct(eco("PYPI", 3).share)}`,
+   `At "overall below 3" (95% intervals ${iv(eco("NPM", 3))} and ${iv(eco("PYPI", 3))}, no overlap).`],
+  ["Overall score and single checks name different packages", `<span class="hi">${chk("Token-Permissions").overlap.toFixed(2)}</span> <span class="vs">to</span> ${chk("Maintained").overlap.toFixed(2)} <span class="vs">overlap</span>`,
+   `Packages flagged by one low check overlap only partly with those flagged by "overall below 4": Maintained ${chk("Maintained").overlap.toFixed(2)}, Code-Review ${chk("Code-Review").overlap.toFixed(2)}, Branch-Protection ${chk("Branch-Protection").overlap.toFixed(2)}, Token-Permissions ${chk("Token-Permissions").overlap.toFixed(2)}.`],
+  ["Take vulnerabilities from OSV", `OSV <span class="hi">${pct(D.osv.share)}</span> <span class="vs">vs check</span> ${pct(chk("Vulnerabilities").share)}`,
+   `OSV for the exact version used finds a known vulnerability under ${pct(D.osv.share)} of well-scored roots. Scorecard's Vulnerabilities check is in only ${pct(chk("Vulnerabilities").coverage)} of API results.`],
+  ["Some checks are mostly missing from the API", `<span class="hi">${lowData.length}</span> <span class="vs">checks with data for 15% or less</span>`,
+   `${lowData.join(", ")}. Their low shares mean no data, not low risk.`, "wide"],
+];
+document.getElementById("cards").innerHTML = cards.map(([k, big, p, cls]) =>
+  `<div class="card ${cls || ""}"><p class="k">${k}</p><div class="big">${big}</div><p>${p}</p></div>`).join("");
+
+const shown = {NPM: true, PYPI: true, CARGO: true, ALL: true};
+const svg = document.getElementById("curve");
+const W = 960, H = 400, L = 56, R = 20, T = 16, B = 48;
+const x = t => L + (t - 1) * (W - L - R) / 8, y = v => T + (1 - v) * (H - T - B);
+function drawCurve() {
+  let s = "";
+  for (let v = 0; v <= 1.0001; v += 0.25) s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${Math.round(v * 100)}%</text>`;
+  for (let t = 1; t <= 9; t++) s += `<text x="${x(t)}" y="${H - B + 22}" text-anchor="middle">${t}</text>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">A dependency is weak below this overall Scorecard score</text>`;
+  const all = D.overall.ALL;
+  if (shown.ALL) s += `<path d="M${all.map(r => `${x(r.t)},${y(r.hi)}`).join("L")}L${all.slice().reverse().map(r => `${x(r.t)},${y(r.lo)}`).join("L")}Z" fill="var(--all)" opacity=".07"/>`;
+  for (const e of ["CARGO", "PYPI", "NPM", "ALL"]) {
+    if (!shown[e] || !D.overall[e]) continue;
+    const rs = D.overall[e];
+    s += `<path d="M${rs.map(r => `${x(r.t)},${y(r.share)}`).join("L")}" fill="none" stroke="${COLORS[e]}" stroke-width="${e === "ALL" ? 3.2 : 2}" stroke-linejoin="round"/>`;
+    s += rs.map(r => `<circle cx="${x(r.t)}" cy="${y(r.share)}" r="${e === "ALL" ? 4.5 : 3.5}" fill="${COLORS[e]}"/>`).join("");
+  }
+  for (let t = 1; t <= 9; t++) s += `<rect class="hit" tabindex="0" data-t="${t}" x="${x(t) - 40}" y="${T}" width="80" height="${H - T - B}"/><line class="guide" x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H - B}"/>`;
+  svg.innerHTML = s;
+  svg.querySelectorAll(".hit").forEach(el => {
+    const t = +el.dataset.t;
+    const html = () => `<b>Weak = overall below ${t}</b><br>` + ["NPM", "PYPI", "CARGO", "ALL"].filter(e => D.overall[e]).map(e => {
+      const r = D.overall[e].find(q => q.t === t); return `${NAMES[e]}: ${pct(r.share)} (${r.k} of ${r.n}, ${iv(r)})`; }).join("<br>");
+    el.addEventListener("mousemove", e => showTip(e, html()));
+    el.addEventListener("focus", e => showTip(e, html()));
+    el.addEventListener("mouseleave", hideTip); el.addEventListener("blur", hideTip);
+  });
+}
+document.getElementById("toggles").innerHTML = ["ALL", "NPM", "PYPI", "CARGO"].filter(e => D.overall[e]).map(e =>
+  `<button class="toggle" aria-pressed="true" data-e="${e}"><span class="sw" style="background:${COLORS[e]}"></span>${NAMES[e]}${e !== "ALL" ? ` <span style="color:var(--ink-2)">(${D.well_by[e] || 0} roots)</span>` : ""}</button>`).join("");
+document.querySelectorAll(".toggle").forEach(b => b.addEventListener("click", () => {
+  const e = b.dataset.e; shown[e] = !shown[e]; b.setAttribute("aria-pressed", shown[e]); drawCurve(); }));
+drawCurve();
+
+const rows = D.checks.slice().sort((a, b) => b.share - a.share).concat([Object.assign({name: "Known OSV vulnerability", osv: true}, D.osv)]);
+document.getElementById("dots").innerHTML = rows.map(c => {
+  const nodata = c.coverage !== null && c.coverage !== undefined && c.coverage <= 0.15;
+  const tag = c.osv ? `<span class="tag">exact version</span>` : nodata ? `<span class="tag warn">data ${pct(c.coverage)}</span>` : `<span class="tag">overlap ${c.overlap.toFixed(2)}</span>`;
+  const t = `<b>${c.name}</b><br>${pct(c.share)} of well-scored roots (${c.k} of ${c.n})<br>95% interval ${iv(c)}` + (c.osv ? "" : `<br>Data for ${pct(c.coverage)} of dependencies<br>Overlap with overall below 4: ${c.overlap.toFixed(2)}`);
+  return `<div class="dot-row ${nodata ? "nodata" : ""}" tabindex="0" data-tip="${t.replace(/"/g, "&quot;")}"><div class="name">${c.name}</div><div class="track"><div class="ci" style="left:${100 * c.lo}%;width:${100 * (c.hi - c.lo)}%"></div><div class="pt" style="left:${100 * c.share}%"></div></div><div class="val">${pct(c.share)}${tag}</div></div>`;
+}).join("");
+document.querySelectorAll(".dot-row").forEach(el => {
+  el.addEventListener("mousemove", e => showTip(e, el.dataset.tip)); el.addEventListener("focus", e => showTip(e, el.dataset.tip));
+  el.addEventListener("mouseleave", hideTip); el.addEventListener("blur", hideTip);
+});
+
+const eh = ["NPM", "PYPI", "CARGO"].filter(e => D.well_by[e]).concat(["ALL"]);
+let tb = `<thead><tr><th>Definition</th>${eh.map(e => `<th>${NAMES[e]}</th>`).join("")}</tr></thead><tbody>`;
+let last = "";
+for (const r of D.table) {
+  if (r.kind !== last) { tb += `<tr class="group"><td colspan="${eh.length + 1}">${{overall: "Overall score", check: "Single checks", osv: "OSV", combined: "Combined"}[r.kind]}</td></tr>`; last = r.kind; }
+  tb += `<tr><td>${r.definition}</td>${eh.map(e => r[e] ? `<td>${pct(r[e].share)} <span style="color:var(--ink-2)">(${iv(r[e])})</span></td>` : "<td>-</td>").join("")}</tr>`;
+}
+document.getElementById("table").innerHTML = tb + "</tbody>";
+document.getElementById("skipped").textContent = `${D.skipped.length} roots are left out because deps.dev resolves no graph for them: ${D.skipped.join(", ")}.`;
+document.getElementById("wellnote").textContent = `${D.well} well-scored roots show the large effects, not small ones. crates.io has only ${D.well_by.CARGO || 0}, so its numbers are not interpreted.`;
+</script>
+</body>
+</html>
