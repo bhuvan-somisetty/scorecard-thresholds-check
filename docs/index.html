@@ -11,16 +11,16 @@
 <meta property="og:url" content="https://bhuvan-somisetty.github.io/scorecard-thresholds-check/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#172c45">
+<meta name="theme-color" content="#050607">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --navy: #172c45; --ice: #e9f0f5; --paper: #f6f9fb; --card: #ffffff; --ink: #142235; --ink-2: #4a5a6c;
-  --line: #d9e3eb; --accent: #ff693d; --blue: #2a78d6;
-  --npm: #e0533d; --pypi: #2a78d6; --cargo: #b07a2a; --all: #142235; --muted: #aab8c6;
+  --navy: #050607; --ice: #e6e8eb; --paper: #08090b; --card: #111316; --ink: #e6e8eb; --ink-2: #9aa0a8;
+  --line: #24272c; --accent: #d4ff24; --blue: #d4ff24;
+  --npm: #ff6b5a; --pypi: #5aa9ff; --cargo: #c9a14a; --all: #d4ff24; --muted: #4a4f57;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -28,19 +28,19 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 In
 a { color: var(--blue); text-underline-offset: 3px; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
 
-header.hero { position: relative; overflow: hidden; background: radial-gradient(1200px 500px at 85% -10%, #24476f 0%, transparent 60%), radial-gradient(900px 400px at 0% 120%, #1d3a5c 0%, transparent 55%), var(--navy); color: var(--ice); padding: 56px 0 72px; }
+header.hero { position: relative; overflow: hidden; background: radial-gradient(1100px 480px at 85% -10%, rgba(212,255,36,.16) 0%, transparent 60%), radial-gradient(900px 420px at 0% 120%, #2a2d33 0%, transparent 55%), var(--navy); color: var(--ice); padding: 56px 0 72px; }
 header.hero::after { content: ""; position: absolute; inset: 0; opacity: .08; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #9fb4c9; margin: 0 0 14px; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #b8bdc4; margin: 0 0 14px; }
 h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(30px, 5vw, 48px); line-height: 1.1; margin: 0 0 16px; max-width: 840px; }
 h1 em { font-style: normal; color: var(--accent); }
-.lede { font-size: 18px; color: #c9d6e3; max-width: 740px; margin: 0 0 28px; }
+.lede { font-size: 18px; color: #c3c7cd; max-width: 740px; margin: 0 0 28px; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-weight: 500; font-size: 15px; text-decoration: none; border: 1px solid rgba(233,240,245,.25); color: var(--ice); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #1a1208; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #050607; }
 .btn:hover { filter: brightness(1.08); }
 
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: -40px; position: relative; z-index: 1; }
-.stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(20,34,53,.04); }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 0 rgba(255,255,255,.03); }
 .stat b { display: block; font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 600; line-height: 1.1; }
 .stat span { color: var(--ink-2); font-size: 14px; }
 
@@ -62,13 +62,13 @@ h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 28px; l
 .toggle { display: inline-flex; align-items: center; gap: 8px; font: 500 14px Inter, system-ui, sans-serif; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
 .toggle .sw { width: 10px; height: 10px; border-radius: 50%; }
 .toggle[aria-pressed="false"] { opacity: .45; }
-.toggle:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #curve { width: 100%; height: auto; display: block; }
 #curve text { font: 12px Inter, system-ui, sans-serif; fill: var(--ink-2); }
 #curve .grid { stroke: var(--line); }
 #curve .hit { fill: transparent; cursor: crosshair; }
 #curve .hit:hover + .guide, #curve .hit:focus + .guide { opacity: 1; }
-#curve .guide { stroke: var(--navy); stroke-dasharray: 3 3; opacity: 0; }
+#curve .guide { stroke: var(--accent); stroke-dasharray: 3 3; opacity: 0; }
 
 .dots { display: grid; gap: 12px; }
 .dot-row { display: grid; grid-template-columns: 190px 1fr 170px; align-items: center; gap: 12px; }
@@ -79,12 +79,12 @@ h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 28px; l
 .dot-row.nodata .ci, .dot-row.nodata .pt { background: var(--muted); }
 .dot-row.nodata .name { color: var(--ink-2); }
 .dot-row .val { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 14px; }
-.tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-left: 6px; background: #eef2f6; color: var(--ink-2); }
-.tag.warn { background: #fff1ea; color: #b4441f; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-left: 6px; background: #1b1e22; color: var(--ink-2); }
+.tag.warn { background: #2a1d12; color: #ffb366; }
 .axis { display: grid; grid-template-columns: 190px 1fr 170px; gap: 12px; font-size: 12px; color: var(--ink-2); }
 .axis .ticks { display: flex; justify-content: space-between; }
 
-.tip { position: fixed; pointer-events: none; background: var(--navy); color: var(--ice); padding: 8px 10px; border-radius: 8px; font-size: 13px; line-height: 1.45; box-shadow: 0 6px 20px rgba(15,31,51,.25); opacity: 0; transition: opacity .12s ease-out; z-index: 10; max-width: 280px; }
+.tip { position: fixed; pointer-events: none; background: #1b1e22; color: var(--ice); border: 1px solid var(--line); padding: 8px 10px; border-radius: 8px; font-size: 13px; line-height: 1.45; box-shadow: 0 6px 20px rgba(15,31,51,.25); opacity: 0; transition: opacity .12s ease-out; z-index: 10; max-width: 280px; }
 
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .cols .card h3 { font-size: 16px; margin: 0 0 8px; }
@@ -94,7 +94,7 @@ details.panel summary { cursor: pointer; font-weight: 600; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .data-table th, .data-table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .data-table td:not(:first-child), .data-table th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
-.data-table tr.group td { font-weight: 600; color: var(--ink-2); background: var(--paper); text-transform: uppercase; font-size: 12px; letter-spacing: .06em; }
+.data-table tr.group td { font-weight: 600; color: var(--accent); background: var(--paper); text-transform: uppercase; font-size: 12px; letter-spacing: .06em; }
 .downloads { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .downloads a { font-size: 14px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; background: var(--card); }
 footer { margin: 48px 0 0; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px; }
@@ -231,7 +231,7 @@ function drawCurve() {
   for (let t = 1; t <= 9; t++) s += `<text x="${x(t)}" y="${H - B + 22}" text-anchor="middle">${t}</text>`;
   s += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">A dependency is weak below this overall Scorecard score</text>`;
   const all = D.overall.ALL;
-  if (shown.ALL) s += `<path d="M${all.map(r => `${x(r.t)},${y(r.hi)}`).join("L")}L${all.slice().reverse().map(r => `${x(r.t)},${y(r.lo)}`).join("L")}Z" fill="var(--all)" opacity=".07"/>`;
+  if (shown.ALL) s += `<path d="M${all.map(r => `${x(r.t)},${y(r.hi)}`).join("L")}L${all.slice().reverse().map(r => `${x(r.t)},${y(r.lo)}`).join("L")}Z" fill="var(--all)" opacity=".10"/>`;
   for (const e of ["CARGO", "PYPI", "NPM", "ALL"]) {
     if (!shown[e] || !D.overall[e]) continue;
     const rs = D.overall[e];
