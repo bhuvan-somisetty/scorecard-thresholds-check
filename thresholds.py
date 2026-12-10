@@ -51,6 +51,10 @@ def load_roots():
     return roots
 
 
+SKIPPED = []
+SITE_URL = "https://bhuvan-somisetty.github.io/scorecard-thresholds-check/"
+REPO_URL = "https://github.com/bhuvan-somisetty/scorecard-thresholds-check"
+
 _MEM = {}
 _IO = threading.Lock()
 
@@ -168,6 +172,7 @@ def collect():
             ver = pick_version(system, name)
             if not ver:
                 print(f"skip {system}/{name}: no version with a dependency graph", file=sys.stderr)
+                SKIPPED.append(f"{ {'NPM': 'npm', 'PYPI': 'PyPI', 'CARGO': 'crates.io'}[system]} {name}")
                 continue
             deps = dependencies(system, name, ver)
             root_repo = source_repo(system, name, ver)
@@ -235,6 +240,11 @@ def wilson(k, n, z=1.96):
     return max(0.0, mid - half), min(1.0, mid + half)
 
 
+def pct(x):
+    """Percent rounded half up, the same way the page rounds."""
+    return int(100 * x + 0.5)
+
+
 def jaccard(a, b):
     return len(a & b) / len(a | b) if a | b else 1.0
 
@@ -287,7 +297,7 @@ def analyse(rows_roots, info, checks, well, results, flagged):
         cells = []
         for s in systems + ["ALL"]:
             r = by[(label, s)]
-            cells.append(f"{100 * r['share']:.0f}% ({100 * r['ci_low']:.0f}-{100 * r['ci_high']:.0f})"
+            cells.append(f"{pct(r['share'])}% ({pct(r['ci_low'])}-{pct(r['ci_high'])})"
                          if r["well_scored_roots"] else "-")
         lines.append(f"| {label} | " + " | ".join(cells) + " |")
     lines.append("")
@@ -358,76 +368,45 @@ def charts(results):
     fig.savefig(os.path.join(HERE, "docs", "single-checks.png"), dpi=160)
     plt.close(fig)
 
-PAGE = """<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scorecard thresholds check</title>
-<meta name="description" content="How much the definition of a weak dependency changes inherited supply chain risk results, across npm, PyPI and crates.io.">
-<style>
-:root{{--bg:#fbfaf7;--ink:#1b1b1b;--muted:#5d5a55;--line:#e4e0d8;--accent:#c8191f;--card:#ffffff}}
-@media (prefers-color-scheme:dark){{:root{{--bg:#111113;--ink:#efeae2;--muted:#a39c93;--line:#2a2a2f;--accent:#e5242a;--card:#18181b}}}}
-*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}}
-main{{max-width:960px;margin:0 auto;padding:40px 16px 64px}}h1{{font:600 2rem/1.2 Georgia,serif;margin:0 0 8px}}
-h2{{font:600 1.3rem Georgia,serif;margin:40px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}}
-.lead{{color:var(--muted);max-width:60ch}}.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}}
-.card{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}}.num{{font:300 2.2rem system-ui;color:var(--accent)}}
-.card p{{margin:4px 0 0;color:var(--muted);font-size:.92rem}}img{{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}}
-.wrap{{overflow-x:auto}}table{{border-collapse:collapse;width:100%;font-size:.9rem}}th,td{{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}}
-th{{position:sticky;top:0;background:var(--bg)}}a{{color:var(--accent)}}footer{{margin-top:40px;color:var(--muted);font-size:.85rem}}
-</style>
-</head>
-<body><main>
-<h1>Scorecard thresholds check</h1>
-<p class="lead">How often do well-scored open source projects depend on weak packages? The answer depends on what "weak" means.
-This check answers the same question under {n_defs} definitions on one sample, for the OpenSSF BEAR study on inherited supply chain risk.</p>
-<div class="cards">
-<div class="card"><div class="num">{n_roots}</div><p>roots in npm, PyPI and crates.io ({n_well} well-scored, overall 7 or higher)</p></div>
-<div class="card"><div class="num">{n_deps}</div><p>unique dependency versions, direct and transitive</p></div>
-<div class="card"><div class="num">{lo}% to {hi}%</div><p>well-scored roots with a weak dependency, depending only on the overall-score cut-off</p></div>
-</div>
-<h2>Overall score cut-off</h2>
-<img src="overall-thresholds.png" alt="Share of well-scored roots with a weak dependency for each overall Scorecard cut-off, per ecosystem">
-<h2>One check at a time</h2>
-<img src="single-checks.png" alt="Share of well-scored roots with a weak dependency when weak means one Scorecard check is low">
-<h2>All results</h2>
-<p class="lead">Share of well-scored roots with at least one weak dependency, with the 95% Wilson interval. Download:
-<a href="https://github.com/bhuvan-somisetty/scorecard-thresholds-check/blob/main/data/results.csv">results.csv</a>,
-<a href="https://github.com/bhuvan-somisetty/scorecard-thresholds-check/blob/main/data/dependencies.csv">dependencies.csv</a>,
-<a href="https://github.com/bhuvan-somisetty/scorecard-thresholds-check/blob/main/data/roots.csv">roots.csv</a>.</p>
-<div class="wrap"><table><thead><tr><th>Definition</th>{heads}</tr></thead><tbody>
-{rows}
-</tbody></table></div>
-<h2>Method and limits</h2>
-<p class="lead">Roots are the 50 most depended-on packages per ecosystem. Dependencies come from deps.dev, scores from the public
-Scorecard API, vulnerabilities from OSV for the exact version used. A dependency with no Scorecard result counts as no data, not as weak.
-Go is left out because deps.dev has no dependency graphs for Go modules. Full method in the
-<a href="https://github.com/bhuvan-somisetty/scorecard-thresholds-check">README</a>.</p>
-<footer>Data collected {date}. Rerun <code>python thresholds.py</code> to rebuild every number, chart and this page.</footer>
-</main></body></html>
-"""
 
-
-def write_page(rows_roots, well, results):
-    systems = sorted({r["system"] for r in well})
-    names = {"NPM": "npm", "PYPI": "PyPI", "CARGO": "crates.io", "ALL": "All"}
+def write_page(rows_roots, info, checks, well, results, flagged):
     by = {(r["definition"], r["ecosystem"]): r for r in results}
-    body = []
-    for label in dict.fromkeys(r["definition"] for r in results):
-        cells = "".join(
-            f"<td>{100 * by[(label, s)]['share']:.0f}% "
-            f"({100 * by[(label, s)]['ci_low']:.0f}-{100 * by[(label, s)]['ci_high']:.0f})</td>"
-            if by[(label, s)]["well_scored_roots"] else "<td>-</td>"
-            for s in systems + ["ALL"])
-        body.append(f"<tr><td>{label}</td>{cells}</tr>")
-    shares = [r["share"] for r in results if r["ecosystem"] == "ALL" and r["kind"] == "overall" and r["share"] > 0]
+    point = lambda r: {"share": r["share"], "lo": r["ci_low"], "hi": r["ci_high"],
+                       "k": r["roots_with_weak_dependency"], "n": r["well_scored_roots"]}
     uniq = {(r["system"], n, v) for r in rows_roots for n, v, _ in r["deps"]}
-    html = PAGE.format(
-        n_defs=len({r["definition"] for r in results}), n_roots=len(rows_roots), n_well=len(well), n_deps=f"{len(uniq):,}",
-        lo=round(100 * min(shares)), hi=round(100 * max(shares)),
-        heads="".join(f"<th>{names[s]}</th>" for s in systems + ["ALL"]),
-        rows="\n".join(body), date=time.strftime("%Y-%m-%d"))
+    scored = [info[k] for k in uniq if info[k]["scorecard"]]
+    overall = {}
+    for r in results:
+        if r["kind"] == "overall" and r["well_scored_roots"]:
+            overall.setdefault(r["ecosystem"], []).append(dict(point(r), t=int(r["definition"].rsplit(" ", 1)[1])))
+    base = flagged["Overall score < 4"]
+    checks_out = []
+    for c in checks:
+        have = sum(1 for d in scored if d["scorecard"]["checks"].get(c) is not None and d["scorecard"]["checks"][c] >= 0)
+        label = f"{c} low (0-4)"
+        checks_out.append(dict(point(by[(label, "ALL")]), name=c, coverage=round(have / max(len(scored), 1), 3),
+                               overlap=round(jaccard(flagged[label], base), 2)))
+    table = []
+    for label in dict.fromkeys(r["definition"] for r in results):
+        row = {"definition": label, "kind": by[(label, "ALL")]["kind"]}
+        for e in ("NPM", "PYPI", "CARGO", "ALL"):
+            if (label, e) in by and by[(label, e)]["well_scored_roots"]:
+                row[e] = point(by[(label, e)])
+        table.append(row)
+    data = {
+        "roots": len(rows_roots), "well": len(well), "deps": len(uniq),
+        "defs": len({r["definition"] for r in results}),
+        "well_by": dict(Counter(r["system"] for r in well)),
+        "overall": overall, "checks": checks_out,
+        "osv": point(by[("Known OSV vulnerability in the used version", "ALL")]),
+        "table": table, "skipped": SKIPPED,
+    }
+    with open(os.path.join(HERE, "page_template.html"), encoding="utf-8") as f:
+        html = f.read()
+    html = (html.replace("__DATA__", json.dumps(data))
+                .replace("__DATE__", time.strftime("%Y-%m-%d"))
+                .replace("__SITE_URL__", SITE_URL)
+                .replace("__REPO_URL__", REPO_URL))
     with open(os.path.join(HERE, "docs", "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
 
@@ -454,7 +433,7 @@ def main():
     with open(os.path.join(HERE, "results.md"), "w", encoding="utf-8") as f:
         f.write("# Thresholds check: results\n\n" + report + "\n")
     charts(results)
-    write_page(rows_roots, well, results)
+    write_page(rows_roots, info, checks, well, results, flagged)
     print(report)
 
 
