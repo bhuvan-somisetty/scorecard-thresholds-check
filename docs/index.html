@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scorecard thresholds check</title>
+<meta name="description" content="How much the definition of a weak dependency changes inherited supply chain risk results, across npm, PyPI and crates.io.">
+<style>
+:root{--bg:#fbfaf7;--ink:#1b1b1b;--muted:#5d5a55;--line:#e4e0d8;--accent:#c8191f;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#111113;--ink:#efeae2;--muted:#a39c93;--line:#2a2a2f;--accent:#e5242a;--card:#18181b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:40px 16px 64px}h1{font:600 2rem/1.2 Georgia,serif;margin:0 0 8px}
+h2{font:600 1.3rem Georgia,serif;margin:40px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.lead{color:var(--muted);max-width:60ch}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}.num{font:300 2.2rem system-ui;color:var(--accent)}
+.card p{margin:4px 0 0;color:var(--muted);font-size:.92rem}img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--bg)}a{color:var(--accent)}footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body><main>
+<h1>Scorecard thresholds check</h1>
+<p class="lead">How often do well-scored open source projects depend on weak packages? The answer depends on what "weak" means.
+This check answers the same question under 29 definitions on one sample, for the OpenSSF BEAR study on inherited supply chain risk.</p>
+<div class="cards">
+<div class="card"><div class="num">138</div><p>roots in npm, PyPI and crates.io (28 well-scored, overall 7 or higher)</p></div>
+<div class="card"><div class="num">1,948</div><p>unique dependency versions, direct and transitive</p></div>
+<div class="card"><div class="num">4% to 79%</div><p>well-scored roots with a weak dependency, depending only on the overall-score cut-off</p></div>
+</div>
+<h2>Overall score cut-off</h2>
+<img src="overall-thresholds.png" alt="Share of well-scored roots with a weak dependency for each overall Scorecard cut-off, per ecosystem">
+<h2>One check at a time</h2>
+<img src="single-checks.png" alt="Share of well-scored roots with a weak dependency when weak means one Scorecard check is low">
+<h2>All results</h2>
+<p class="lead">Share of well-scored roots with at least one weak dependency, with the 95% Wilson interval. Download:
+<a href="https://github.com/bhuvan-somisetty/scorecard-thresholds-check/blob/main/data/results.csv">results.csv</a>,
+<a href="https://github.com/bhuvan-somisetty/scorecard-thresholds-check/blob/main/data/dependencies.csv">dependencies.csv</a>,
+<a href="https://github.com/bhuvan-somisetty/scorecard-thresholds-check/blob/main/data/roots.csv">roots.csv</a>.</p>
+<div class="wrap"><table><thead><tr><th>Definition</th><th>crates.io</th><th>npm</th><th>PyPI</th><th>All</th></tr></thead><tbody>
+<tr><td>Overall score < 1</td><td>0% (0-56)</td><td>0% (0-32)</td><td>0% (0-18)</td><td>0% (0-12)</td></tr>
+<tr><td>Overall score < 2</td><td>0% (0-56)</td><td>12% (2-47)</td><td>0% (0-18)</td><td>4% (1-18)</td></tr>
+<tr><td>Overall score < 3</td><td>0% (0-56)</td><td>62% (31-86)</td><td>0% (0-18)</td><td>18% (8-36)</td></tr>
+<tr><td>Overall score < 4</td><td>33% (6-79)</td><td>75% (41-93)</td><td>18% (6-41)</td><td>36% (21-54)</td></tr>
+<tr><td>Overall score < 5</td><td>67% (21-94)</td><td>75% (41-93)</td><td>35% (17-59)</td><td>50% (33-67)</td></tr>
+<tr><td>Overall score < 6</td><td>67% (21-94)</td><td>75% (41-93)</td><td>47% (26-69)</td><td>57% (39-74)</td></tr>
+<tr><td>Overall score < 7</td><td>67% (21-94)</td><td>75% (41-93)</td><td>59% (36-78)</td><td>64% (46-79)</td></tr>
+<tr><td>Overall score < 8</td><td>100% (44-100)</td><td>75% (41-93)</td><td>59% (36-78)</td><td>68% (49-82)</td></tr>
+<tr><td>Overall score < 9</td><td>100% (44-100)</td><td>75% (41-93)</td><td>76% (53-90)</td><td>79% (60-90)</td></tr>
+<tr><td>Binary-Artifacts low (0-4)</td><td>33% (6-79)</td><td>12% (2-47)</td><td>35% (17-59)</td><td>29% (15-47)</td></tr>
+<tr><td>Branch-Protection low (0-4)</td><td>67% (21-94)</td><td>75% (41-93)</td><td>65% (41-83)</td><td>68% (49-82)</td></tr>
+<tr><td>CI-Tests low (0-4)</td><td>0% (0-56)</td><td>25% (7-59)</td><td>6% (1-27)</td><td>11% (4-27)</td></tr>
+<tr><td>CII-Best-Practices low (0-4)</td><td>100% (44-100)</td><td>75% (41-93)</td><td>76% (53-90)</td><td>79% (60-90)</td></tr>
+<tr><td>Code-Review low (0-4)</td><td>67% (21-94)</td><td>75% (41-93)</td><td>59% (36-78)</td><td>64% (46-79)</td></tr>
+<tr><td>Contributors low (0-4)</td><td>0% (0-56)</td><td>0% (0-32)</td><td>0% (0-18)</td><td>0% (0-12)</td></tr>
+<tr><td>Dangerous-Workflow low (0-4)</td><td>0% (0-56)</td><td>0% (0-32)</td><td>0% (0-18)</td><td>0% (0-12)</td></tr>
+<tr><td>Dependency-Update-Tool low (0-4)</td><td>0% (0-56)</td><td>12% (2-47)</td><td>6% (1-27)</td><td>7% (2-23)</td></tr>
+<tr><td>Fuzzing low (0-4)</td><td>67% (21-94)</td><td>75% (41-93)</td><td>59% (36-78)</td><td>64% (46-79)</td></tr>
+<tr><td>License low (0-4)</td><td>0% (0-56)</td><td>12% (2-47)</td><td>6% (1-27)</td><td>7% (2-23)</td></tr>
+<tr><td>Maintained low (0-4)</td><td>67% (21-94)</td><td>75% (41-93)</td><td>41% (22-64)</td><td>54% (36-70)</td></tr>
+<tr><td>Packaging low (0-4)</td><td>0% (0-56)</td><td>0% (0-32)</td><td>0% (0-18)</td><td>0% (0-12)</td></tr>
+<tr><td>Pinned-Dependencies low (0-4)</td><td>67% (21-94)</td><td>75% (41-93)</td><td>65% (41-83)</td><td>68% (49-82)</td></tr>
+<tr><td>SAST low (0-4)</td><td>100% (44-100)</td><td>75% (41-93)</td><td>65% (41-83)</td><td>71% (53-85)</td></tr>
+<tr><td>Security-Policy low (0-4)</td><td>67% (21-94)</td><td>75% (41-93)</td><td>53% (31-74)</td><td>61% (42-76)</td></tr>
+<tr><td>Signed-Releases low (0-4)</td><td>0% (0-56)</td><td>0% (0-32)</td><td>35% (17-59)</td><td>21% (10-40)</td></tr>
+<tr><td>Token-Permissions low (0-4)</td><td>100% (44-100)</td><td>75% (41-93)</td><td>41% (22-64)</td><td>57% (39-74)</td></tr>
+<tr><td>Vulnerabilities low (0-4)</td><td>0% (0-56)</td><td>12% (2-47)</td><td>6% (1-27)</td><td>7% (2-23)</td></tr>
+<tr><td>Known OSV vulnerability in the used version</td><td>33% (6-79)</td><td>38% (14-69)</td><td>6% (1-27)</td><td>18% (8-36)</td></tr>
+<tr><td>Overall < 4 OR known OSV vulnerability</td><td>67% (21-94)</td><td>75% (41-93)</td><td>18% (6-41)</td><td>39% (24-58)</td></tr>
+</tbody></table></div>
+<h2>Method and limits</h2>
+<p class="lead">Roots are the 50 most depended-on packages per ecosystem. Dependencies come from deps.dev, scores from the public
+Scorecard API, vulnerabilities from OSV for the exact version used. A dependency with no Scorecard result counts as no data, not as weak.
+Go is left out because deps.dev has no dependency graphs for Go modules. Full method in the
+<a href="https://github.com/bhuvan-somisetty/scorecard-thresholds-check">README</a>.</p>
+<footer>Data collected 2026-12-10. Rerun <code>python thresholds.py</code> to rebuild every number, chart and this page.</footer>
+</main></body></html>
