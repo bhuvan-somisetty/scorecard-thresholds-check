@@ -27,6 +27,12 @@ class WilsonTest(unittest.TestCase):
         self.assertGreater(lo, 0.6)
 
 
+class PctTest(unittest.TestCase):
+    def test_rounds_half_up_like_the_page(self):
+        self.assertEqual(t.pct(0.625), 63)
+        self.assertEqual(t.pct(0.179), 18)
+
+
 class JaccardTest(unittest.TestCase):
     def test_same_and_disjoint(self):
         self.assertEqual(t.jaccard({"a"}, {"a"}), 1.0)
