@@ -14,7 +14,7 @@ Full tables: [`results.md`](results.md) · Data: [`data/`](data)
 - **The cut-off moves the answer more than anything else.** Across all three ecosystems, the share of
   well-scored roots with at least one weak dependency is 18% when weak means an overall score below 3,
   36% below 4, 50% below 5 and 79% below 9. The steepest change is between 3 and 5.
-- **One global cut-off hides ecosystem differences.** At "overall below 3", 62% of well-scored npm roots
+- **One global cut-off hides ecosystem differences.** At "overall below 3", 63% of well-scored npm roots
   already have a weak dependency (95% interval 31-86%) against 0% of PyPI roots (0-18%). The intervals
   don't overlap.
 - **Overall score and single checks point at different packages.** The weak packages flagged by a single
@@ -87,7 +87,8 @@ question 1 (which checks fail most often, per ecosystem) and fair reporting.
 - `data/dependencies.csv`: every dependency version per root with its overall score, every check and OSV IDs.
 - `data/roots.csv`, `data/sample-roots.csv`: the roots and the sample they came from.
 - `results.md`: all tables, including data coverage per check and the agreement table.
-- `docs/`: the charts and the live page (`docs/index.html`, served by GitHub Pages).
+- `page_template.html`: the live page; `thresholds.py` fills in the data and writes `docs/index.html`.
+- `docs/`: the live page with its icon and preview image, and the two charts used in this README (served by GitHub Pages).
 
 An earlier version (2026-12-06) ran 8 definitions on 29 npm and PyPI roots; it is in the git history.
 
