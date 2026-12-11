@@ -1,95 +1,96 @@
 # Thresholds check: results
 
-- Roots: 138 (CARGO 42, NPM 47, PYPI 49); well-scored (overall >= 7): 28 (CARGO 3, NPM 8, PYPI 17)
-- Dependency versions (direct + transitive): 4017 counted per root, 1948 unique
-- Unique dependency versions with a Scorecard result: CARGO 374 of 543 (69%), NPM 981 of 1270 (77%), PYPI 89 of 135 (66%)
+- Roots: 140 (CARGO 44, NPM 47, PYPI 49); well-scored (overall >= 7): 29 (CARGO 2, NPM 10, PYPI 17)
+- Dependency versions (direct + transitive): 4360 counted per root, 2128 unique
+- Unique dependency versions with a Scorecard result: CARGO 561 of 716 (78%), NPM 1073 of 1277 (84%), PYPI 94 of 135 (70%)
+- Scorecard results older than 90 days, counted as no data: 16 repositories
 
 Share of well-scored roots with at least one weak dependency (95% Wilson interval):
 
 | Definition | CARGO | NPM | PYPI | All |
 |---|---|---|---|---|
-| Overall score < 1 | 0% (0-56) | 0% (0-32) | 0% (0-18) | 0% (0-12) |
-| Overall score < 2 | 0% (0-56) | 13% (2-47) | 0% (0-18) | 4% (1-18) |
-| Overall score < 3 | 0% (0-56) | 63% (31-86) | 0% (0-18) | 18% (8-36) |
-| Overall score < 4 | 33% (6-79) | 75% (41-93) | 18% (6-41) | 36% (21-54) |
-| Overall score < 5 | 67% (21-94) | 75% (41-93) | 35% (17-59) | 50% (33-67) |
-| Overall score < 6 | 67% (21-94) | 75% (41-93) | 47% (26-69) | 57% (39-74) |
-| Overall score < 7 | 67% (21-94) | 75% (41-93) | 59% (36-78) | 64% (46-79) |
-| Overall score < 8 | 100% (44-100) | 75% (41-93) | 59% (36-78) | 68% (49-82) |
-| Overall score < 9 | 100% (44-100) | 75% (41-93) | 77% (53-90) | 79% (61-90) |
-| Binary-Artifacts low (0-4) | 33% (6-79) | 13% (2-47) | 35% (17-59) | 29% (15-47) |
-| Branch-Protection low (0-4) | 67% (21-94) | 75% (41-93) | 65% (41-83) | 68% (49-82) |
-| CI-Tests low (0-4) | 0% (0-56) | 25% (7-59) | 6% (1-27) | 11% (4-27) |
-| CII-Best-Practices low (0-4) | 100% (44-100) | 75% (41-93) | 77% (53-90) | 79% (61-90) |
-| Code-Review low (0-4) | 67% (21-94) | 75% (41-93) | 59% (36-78) | 64% (46-79) |
-| Contributors low (0-4) | 0% (0-56) | 0% (0-32) | 0% (0-18) | 0% (0-12) |
-| Dangerous-Workflow low (0-4) | 0% (0-56) | 0% (0-32) | 0% (0-18) | 0% (0-12) |
-| Dependency-Update-Tool low (0-4) | 0% (0-56) | 13% (2-47) | 6% (1-27) | 7% (2-23) |
-| Fuzzing low (0-4) | 67% (21-94) | 75% (41-93) | 59% (36-78) | 64% (46-79) |
-| License low (0-4) | 0% (0-56) | 13% (2-47) | 6% (1-27) | 7% (2-23) |
-| Maintained low (0-4) | 67% (21-94) | 75% (41-93) | 41% (22-64) | 54% (36-71) |
-| Packaging low (0-4) | 0% (0-56) | 0% (0-32) | 0% (0-18) | 0% (0-12) |
-| Pinned-Dependencies low (0-4) | 67% (21-94) | 75% (41-93) | 65% (41-83) | 68% (49-82) |
-| SAST low (0-4) | 100% (44-100) | 75% (41-93) | 65% (41-83) | 71% (53-85) |
-| Security-Policy low (0-4) | 67% (21-94) | 75% (41-93) | 53% (31-74) | 61% (42-76) |
-| Signed-Releases low (0-4) | 0% (0-56) | 0% (0-32) | 35% (17-59) | 21% (10-40) |
-| Token-Permissions low (0-4) | 100% (44-100) | 75% (41-93) | 41% (22-64) | 57% (39-74) |
-| Vulnerabilities low (0-4) | 0% (0-56) | 13% (2-47) | 6% (1-27) | 7% (2-23) |
-| Known OSV vulnerability in the used version | 33% (6-79) | 38% (14-69) | 6% (1-27) | 18% (8-36) |
-| Overall < 4 OR known OSV vulnerability | 67% (21-94) | 75% (41-93) | 18% (6-41) | 39% (24-58) |
+| Overall score < 1 | 0% (0-66) | 0% (0-28) | 0% (0-18) | 0% (0-12) |
+| Overall score < 2 | 0% (0-66) | 20% (6-51) | 0% (0-18) | 7% (2-22) |
+| Overall score < 3 | 50% (10-91) | 50% (24-76) | 0% (0-18) | 21% (10-38) |
+| Overall score < 4 | 50% (10-91) | 60% (31-83) | 18% (6-41) | 35% (20-53) |
+| Overall score < 5 | 50% (10-91) | 60% (31-83) | 35% (17-59) | 45% (28-63) |
+| Overall score < 6 | 50% (10-91) | 60% (31-83) | 47% (26-69) | 52% (34-69) |
+| Overall score < 7 | 50% (10-91) | 60% (31-83) | 59% (36-78) | 59% (41-75) |
+| Overall score < 8 | 100% (34-100) | 70% (40-89) | 59% (36-78) | 66% (47-80) |
+| Overall score < 9 | 100% (34-100) | 70% (40-89) | 77% (53-90) | 76% (58-88) |
+| Binary-Artifacts low (0-4) | 0% (0-66) | 10% (2-40) | 35% (17-59) | 24% (12-42) |
+| Branch-Protection low (0-4) | 50% (10-91) | 60% (31-83) | 65% (41-83) | 62% (44-77) |
+| CI-Tests low (0-4) | 0% (0-66) | 20% (6-51) | 6% (1-27) | 10% (4-26) |
+| CII-Best-Practices low (0-4) | 100% (34-100) | 70% (40-89) | 77% (53-90) | 76% (58-88) |
+| Code-Review low (0-4) | 50% (10-91) | 60% (31-83) | 59% (36-78) | 59% (41-75) |
+| Contributors low (0-4) | 0% (0-66) | 0% (0-28) | 0% (0-18) | 0% (0-12) |
+| Dangerous-Workflow low (0-4) | 0% (0-66) | 0% (0-28) | 0% (0-18) | 0% (0-12) |
+| Dependency-Update-Tool low (0-4) | 0% (0-66) | 0% (0-28) | 0% (0-18) | 0% (0-12) |
+| Fuzzing low (0-4) | 50% (10-91) | 60% (31-83) | 59% (36-78) | 59% (41-75) |
+| License low (0-4) | 0% (0-66) | 20% (6-51) | 6% (1-27) | 10% (4-26) |
+| Maintained low (0-4) | 50% (10-91) | 60% (31-83) | 41% (22-64) | 48% (31-66) |
+| Packaging low (0-4) | 0% (0-66) | 0% (0-28) | 0% (0-18) | 0% (0-12) |
+| Pinned-Dependencies low (0-4) | 50% (10-91) | 60% (31-83) | 65% (41-83) | 62% (44-77) |
+| SAST low (0-4) | 100% (34-100) | 60% (31-83) | 65% (41-83) | 66% (47-80) |
+| Security-Policy low (0-4) | 50% (10-91) | 60% (31-83) | 53% (31-74) | 55% (38-72) |
+| Signed-Releases low (0-4) | 0% (0-66) | 10% (2-40) | 35% (17-59) | 24% (12-42) |
+| Token-Permissions low (0-4) | 100% (34-100) | 70% (40-89) | 41% (22-64) | 55% (38-72) |
+| Vulnerabilities low (0-4) | 0% (0-66) | 10% (2-40) | 6% (1-27) | 7% (2-22) |
+| Known OSV vulnerability in the used version | 0% (0-66) | 30% (11-60) | 6% (1-27) | 14% (6-31) |
+| Overall < 4 OR known OSV vulnerability | 50% (10-91) | 60% (31-83) | 18% (6-41) | 35% (20-53) |
 
 Data per check: unique dependency versions with a Scorecard result that include the check (a missing or -1 check counts as no data, never as weak):
 
 | Check | With data |
 |---|---|
-| Binary-Artifacts | 1443 of 1444 (100%) |
-| Branch-Protection | 1089 of 1444 (75%) |
-| CI-Tests | 53 of 1444 (4%) |
-| CII-Best-Practices | 1444 of 1444 (100%) |
-| Code-Review | 1444 of 1444 (100%) |
-| Contributors | 53 of 1444 (4%) |
-| Dangerous-Workflow | 1193 of 1444 (83%) |
-| Dependency-Update-Tool | 66 of 1444 (5%) |
-| Fuzzing | 1441 of 1444 (100%) |
-| License | 1444 of 1444 (100%) |
-| Maintained | 1444 of 1444 (100%) |
-| Packaging | 191 of 1444 (13%) |
-| Pinned-Dependencies | 1196 of 1444 (83%) |
-| SAST | 1389 of 1444 (96%) |
-| Security-Policy | 1444 of 1444 (100%) |
-| Signed-Releases | 33 of 1444 (2%) |
-| Token-Permissions | 1193 of 1444 (83%) |
-| Vulnerabilities | 68 of 1444 (5%) |
+| Binary-Artifacts | 1727 of 1728 (100%) |
+| Branch-Protection | 1247 of 1728 (72%) |
+| CI-Tests | 38 of 1728 (2%) |
+| CII-Best-Practices | 1728 of 1728 (100%) |
+| Code-Review | 1728 of 1728 (100%) |
+| Contributors | 38 of 1728 (2%) |
+| Dangerous-Workflow | 1448 of 1728 (84%) |
+| Dependency-Update-Tool | 38 of 1728 (2%) |
+| Fuzzing | 1728 of 1728 (100%) |
+| License | 1728 of 1728 (100%) |
+| Maintained | 1728 of 1728 (100%) |
+| Packaging | 233 of 1728 (13%) |
+| Pinned-Dependencies | 1451 of 1728 (84%) |
+| SAST | 1663 of 1728 (96%) |
+| Security-Policy | 1728 of 1728 (100%) |
+| Signed-Releases | 59 of 1728 (3%) |
+| Token-Permissions | 1448 of 1728 (84%) |
+| Vulnerabilities | 38 of 1728 (2%) |
 
 Agreement with "Overall score < 4": Jaccard overlap of the weak packages each definition flags (1 = the same packages, 0 = no overlap):
 
 | Definition | Weak packages flagged | Overlap with overall < 4 |
 |---|---|---|
 | Overall score < 1 | 0 | 0.00 |
-| Overall score < 2 | 15 | 0.24 |
-| Overall score < 3 | 34 | 0.55 |
-| Overall score < 5 | 95 | 0.65 |
-| Overall score < 6 | 132 | 0.47 |
-| Overall score < 7 | 155 | 0.40 |
-| Overall score < 8 | 216 | 0.29 |
-| Overall score < 9 | 229 | 0.27 |
-| Binary-Artifacts low (0-4) | 18 | 0.23 |
-| Branch-Protection low (0-4) | 128 | 0.38 |
-| CI-Tests low (0-4) | 10 | 0.00 |
-| CII-Best-Practices low (0-4) | 223 | 0.28 |
-| Code-Review low (0-4) | 137 | 0.44 |
+| Overall score < 2 | 16 | 0.23 |
+| Overall score < 3 | 39 | 0.56 |
+| Overall score < 5 | 99 | 0.71 |
+| Overall score < 6 | 132 | 0.53 |
+| Overall score < 7 | 154 | 0.45 |
+| Overall score < 8 | 229 | 0.31 |
+| Overall score < 9 | 240 | 0.29 |
+| Binary-Artifacts low (0-4) | 16 | 0.21 |
+| Branch-Protection low (0-4) | 124 | 0.44 |
+| CI-Tests low (0-4) | 7 | 0.00 |
+| CII-Best-Practices low (0-4) | 233 | 0.30 |
+| Code-Review low (0-4) | 135 | 0.51 |
 | Contributors low (0-4) | 0 | 0.00 |
 | Dangerous-Workflow low (0-4) | 0 | 0.00 |
-| Dependency-Update-Tool low (0-4) | 2 | 0.00 |
-| Fuzzing low (0-4) | 191 | 0.31 |
-| License low (0-4) | 5 | 0.00 |
-| Maintained low (0-4) | 107 | 0.56 |
+| Dependency-Update-Tool low (0-4) | 0 | 0.00 |
+| Fuzzing low (0-4) | 188 | 0.36 |
+| License low (0-4) | 7 | 0.03 |
+| Maintained low (0-4) | 103 | 0.65 |
 | Packaging low (0-4) | 0 | 0.00 |
-| Pinned-Dependencies low (0-4) | 99 | 0.22 |
-| SAST low (0-4) | 140 | 0.44 |
-| Security-Policy low (0-4) | 73 | 0.31 |
-| Signed-Releases low (0-4) | 6 | 0.00 |
-| Token-Permissions low (0-4) | 112 | 0.22 |
-| Vulnerabilities low (0-4) | 5 | 0.00 |
-| Known OSV vulnerability in the used version | 4 | 0.00 |
-| Overall < 4 OR known OSV vulnerability | 66 | 0.94 |
+| Pinned-Dependencies low (0-4) | 96 | 0.25 |
+| SAST low (0-4) | 144 | 0.49 |
+| Security-Policy low (0-4) | 70 | 0.39 |
+| Signed-Releases low (0-4) | 27 | 0.00 |
+| Token-Permissions low (0-4) | 134 | 0.21 |
+| Vulnerabilities low (0-4) | 4 | 0.00 |
+| Known OSV vulnerability in the used version | 3 | 0.00 |
+| Overall < 4 OR known OSV vulnerability | 73 | 0.96 |
