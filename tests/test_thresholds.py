@@ -1,6 +1,7 @@
 import os
 import tempfile
 import unittest
+from unittest import mock
 
 os.environ.setdefault("BEAR_CACHE", tempfile.mkdtemp())
 
@@ -10,6 +11,47 @@ import thresholds as t
 def dep(score=None, checks=None, vulns=()):
     card = None if score is None else {"score": score, "checks": checks or {}}
     return {"scorecard": card, "vulns": list(vulns)}
+
+
+class ScorecardCasingTest(unittest.TestCase):
+    def test_retries_with_the_casing_deps_dev_reports(self):
+        responses = {
+            "https://api.securityscorecards.dev/projects/github.com/burntsushi/bstr": None,
+            "https://api.deps.dev/v3/projects/github.com%2Fburntsushi%2Fbstr":
+                {"scorecard": {"repository": {"name": "github.com/BurntSushi/bstr"}}},
+            "https://api.securityscorecards.dev/projects/github.com/BurntSushi/bstr":
+                {"score": 6.1, "checks": [{"name": "Maintained", "score": 10}]},
+        }
+        with mock.patch.object(t, "get_json", side_effect=lambda url, data=None: responses.get(url)):
+            card = t.scorecard("github.com/burntsushi/bstr")
+        self.assertEqual(card["score"], 6.1)
+        self.assertEqual(card["checks"], {"Maintained": 10})
+
+    def test_missing_stays_missing(self):
+        with mock.patch.object(t, "get_json", return_value=None):
+            self.assertIsNone(t.scorecard("github.com/x/y"))
+
+
+    def test_asks_with_the_deps_dev_casing_first(self):
+        import datetime
+        responses = {
+            "https://api.deps.dev/v3/projects/github.com%2Fmicrosoft%2Ftslib":
+                {"scorecard": {"repository": {"name": "github.com/Microsoft/tslib"}}},
+            "https://api.securityscorecards.dev/projects/github.com/microsoft/tslib":
+                {"score": 5.5, "date": "2022-08-15", "checks": []},
+            "https://api.securityscorecards.dev/projects/github.com/Microsoft/tslib":
+                {"score": 8.1, "date": "2026-11-30", "checks": []},
+        }
+        with mock.patch.object(t, "get_json", side_effect=lambda url, data=None: responses.get(url)):
+            card = t.scorecard("github.com/microsoft/tslib", today=datetime.date(2026, 12, 11))
+        self.assertEqual(card["score"], 8.1)
+
+    def test_old_result_counts_as_no_data(self):
+        import datetime
+        old = {"score": 5.5, "date": "2022-08-15", "checks": []}
+        with mock.patch.object(t, "get_json", side_effect=lambda url, data=None: old if "securityscorecards" in url else None):
+            self.assertIsNone(t.scorecard("github.com/a/b", today=datetime.date(2026, 12, 11)))
+        self.assertIn("github.com/a/b", t.STALE)
 
 
 class WilsonTest(unittest.TestCase):
