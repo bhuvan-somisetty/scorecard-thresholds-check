@@ -16,7 +16,9 @@ Usage: python thresholds.py            (writes data/, results.md and docs/)
 """
 
 import csv
+import datetime
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -85,8 +87,8 @@ def get_json(url, data=None):
                 out = None
                 break
             time.sleep(2 * (attempt + 1))
-        except (urllib.error.URLError, TimeoutError):
-            time.sleep(2 * (attempt + 1))
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
+            time.sleep(2 * (attempt + 1))  # dropped connections are retried, never cached
     else:
         return None
     _MEM[path] = out
@@ -142,11 +144,33 @@ def source_repo(system, name, version):
     return None
 
 
-def scorecard(repo):
+MAX_AGE_DAYS = 90  # same freshness rule as scorecard-check-map
+STALE = set()  # repos whose latest Scorecard result is older than MAX_AGE_DAYS
+
+
+def canonical_name(repo):
+    """The repo name with the casing Scorecard uses, taken from deps.dev (never its embedded score)."""
+    proj = get_json(f"https://api.deps.dev/v3/projects/{q(repo)}")
+    name = ((proj or {}).get("scorecard") or {}).get("repository", {}).get("name")
+    return name if name and name.lower() == repo.lower() else repo
+
+
+def scorecard(repo, today=None):
     if not repo:
         return None
-    sc = get_json(f"https://api.securityscorecards.dev/projects/{repo}")
+    # Repo keys are lowercase, but the Scorecard API matches names case-sensitively:
+    # github.com/burntsushi/bstr finds nothing, and github.com/microsoft/tslib returns a result
+    # from 2022 while github.com/Microsoft/tslib returns this month's. So ask with deps.dev's
+    # casing first, and count results older than MAX_AGE_DAYS as no data.
+    name = canonical_name(repo)
+    sc = get_json(f"https://api.securityscorecards.dev/projects/{name}")
+    if (not sc or "score" not in sc) and name != repo:
+        sc = get_json(f"https://api.securityscorecards.dev/projects/{repo}")
     if not sc or "score" not in sc:
+        return None
+    day = (sc.get("date") or "")[:10]
+    if day and ((today or datetime.date.today()) - datetime.date.fromisoformat(day)).days > MAX_AGE_DAYS:
+        STALE.add(repo)
         return None
     return {"score": sc["score"], "date": sc.get("date"),
             "checks": {c["name"]: c["score"] for c in sc.get("checks", [])}}
@@ -286,6 +310,7 @@ def analyse(rows_roots, info, checks, well, results, flagged):
     lines.append("- Unique dependency versions with a Scorecard result: " +
                  ", ".join(f"{s} {with_card[s]} of {per_system[s]} ({100 * with_card[s] / per_system[s]:.0f}%)"
                            for s in sorted(per_system)))
+    lines.append(f"- Scorecard results older than {MAX_AGE_DAYS} days, counted as no data: {len(STALE)} repositories")
     lines.append("")
     systems = sorted(well_by)
     by = {(r["definition"], r["ecosystem"]): r for r in results}
