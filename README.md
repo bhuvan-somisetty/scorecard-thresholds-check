@@ -9,29 +9,38 @@ Full tables: [`results.md`](results.md) · Data: [`data/`](data)
 
 ![Share of well-scored roots with a weak dependency for each overall Scorecard cut-off](docs/overall-thresholds.png)
 
-## Key findings (data from 2026-12-10)
+## Key findings (data from 2026-12-11)
 
 - **The cut-off moves the answer more than anything else.** Across all three ecosystems, the share of
-  well-scored roots with at least one weak dependency is 18% when weak means an overall score below 3,
-  36% below 4, 50% below 5 and 79% below 9. The steepest change is between 3 and 5.
-- **One global cut-off hides ecosystem differences.** At "overall below 3", 63% of well-scored npm roots
-  already have a weak dependency (95% interval 31-86%) against 0% of PyPI roots (0-18%). The intervals
+  well-scored roots with at least one weak dependency is 21% when weak means an overall score below 3,
+  35% below 4, 45% below 5 and 76% below 9. The steepest change is between 3 and 5.
+- **One global cut-off hides ecosystem differences.** At "overall below 3", 50% of well-scored npm roots
+  already have a weak dependency (95% interval 24-76%) against 0% of PyPI roots (0-18%). The intervals
   don't overlap.
 - **Overall score and single checks point at different packages.** The weak packages flagged by a single
-  low check overlap only partly with those flagged by "overall below 4" (Jaccard 0.56 for Maintained,
-  0.44 for Code-Review and SAST, 0.38 for Branch-Protection, 0.22 for Token-Permissions and
-  Pinned-Dependencies). Choosing between the overall score and individual checks changes which
+  low check overlap only partly with those flagged by "overall below 4" (Jaccard 0.65 for Maintained,
+  0.51 for Code-Review, 0.49 for SAST, 0.44 for Branch-Protection, 0.25 for Pinned-Dependencies and
+  0.21 for Token-Permissions). Choosing between the overall score and individual checks changes which
   packages a report names, not only how many.
 - **Take vulnerabilities from OSV, not from the Scorecard check.** Scorecard's Vulnerabilities check is
-  present for only 5% of dependencies in the public API. OSV, queried for the exact version each root
-  uses, finds a known vulnerability under 18% of well-scored roots, against 7% from the check.
+  present for only 2% of dependencies in the public API. OSV, queried for the exact version each root
+  uses, finds a known vulnerability under 14% of well-scored roots, against 7% from the check.
 - **Some checks are mostly missing from the public API.** CI-Tests, Contributors, Dependency-Update-Tool,
-  Signed-Releases and Vulnerabilities have data for 5% or less of dependencies, Packaging for 13%. Their
+  Signed-Releases and Vulnerabilities have data for 3% or less of dependencies, Packaging for 13%. Their
   near-zero shares mean no data, not low risk, so they shouldn't be used as thresholds on API data alone.
-- **Checks that almost everything fails don't separate anything.** CII-Best-Practices (79%) and SAST (71%)
+- **Checks that almost everything fails don't separate anything.** CII-Best-Practices (76%) and SAST (66%)
   flag most well-scored roots, so on their own they say little about which dependencies need help.
 
 ![Same question with one Scorecard check at a time](docs/single-checks.png)
+
+**Corrections.** *2026-12-10:* repository names were lowercased before the Scorecard lookup, and the API
+matches names case-sensitively, so dependencies in repos such as `BurntSushi/*` and `Amanieu/*` looked
+unscored. *2026-12-11:* retrying only on a miss was not enough, because a lowercase name can also return
+an old result instead of nothing (`microsoft/tslib` returns a result from 2022, `Microsoft/tslib` one from
+November 2026). Lookups now ask with the name deps.dev reports first, and results older than 90 days count
+as no data (16 repositories). The numbers above are from the corrected run on fresh data; every finding
+still holds, with smaller shares. The same casing problem was found in the community pilot in
+[ossf/wg-bear#40](https://github.com/ossf/wg-bear/pull/40).
 
 ## Suggestion for the study
 
@@ -55,16 +64,17 @@ question 1 (which checks fail most often, per ecosystem) and fair reporting.
 1. **Roots:** the 50 most depended-on packages in npm, PyPI and crates.io (ecosyste.ms
    `dependent_packages_count`, the same sample as scorecard-check-map), listed in `data/sample-roots.csv`.
 2. **Version:** for each root, the newest stable release that deps.dev has a dependency graph for.
-   deps.dev could not resolve any of the 60 newest releases for 12 roots, which are left out:
-   npm babel-eslint, babel-preset-es2015, node-sass; PyPI odoo; crates.io tokio, clap, reqwest, syn, bytes,
-   toml, hyper, http. That leaves 138 roots (npm 47, PyPI 49, crates.io 42).
-3. **Dependencies:** direct and transitive dependencies from deps.dev, 4,017 dependency versions counted per
-   root, 1,948 unique.
+   deps.dev could not resolve any of the 60 newest releases for 10 roots, which are left out:
+   npm babel-eslint, babel-preset-es2015, node-sass; PyPI odoo; crates.io tokio, clap, syn, bytes, toml,
+   http. That leaves 140 roots (npm 47, PyPI 49, crates.io 44).
+3. **Dependencies:** direct and transitive dependencies from deps.dev, 4,360 dependency versions counted per
+   root, 2,128 unique.
 4. **Scores:** each dependency's GitHub repo from its deps.dev source-repo link, and that repo's latest
-   result from the public Scorecard API. 74% of unique dependency versions have one (npm 77%, crates.io 69%,
-   PyPI 66%).
+   result from the public Scorecard API. 82% of unique dependency versions have one (npm 85%, crates.io 79%,
+   PyPI 70%). The lookup retries with the repository name deps.dev reports, because the API matches
+   names case-sensitively.
 5. **Vulnerabilities:** OSV `querybatch` for the exact version used.
-6. **Well-scored root:** overall Scorecard score 7 or higher. 28 roots (PyPI 17, npm 8, crates.io 3).
+6. **Well-scored root:** overall Scorecard score 7 or higher. 29 roots (PyPI 17, npm 9, crates.io 3).
 7. **Definitions:** overall score below 1 to 9; each single check low (0 to 4, the same cut as
    scorecard-check-map); a known OSV vulnerability; and overall below 4 or a known OSV vulnerability.
    A dependency with no Scorecard result, or a check that is missing or -1, counts as no data, never as weak.
@@ -73,7 +83,7 @@ question 1 (which checks fail most often, per ecosystem) and fair reporting.
 
 ## Limits
 
-- 28 well-scored roots is enough to see the large effects above, not small ones. crates.io has only 3, so
+- 29 well-scored roots is enough to see the large effects above, not small ones. crates.io has only 2, so
   its numbers are shown but not interpreted.
 - deps.dev resolves the dependency graph of a published release, not a project's lockfile, so the versions
   are what a fresh install would get today.
