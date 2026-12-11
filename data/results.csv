@@ -1,117 +1,117 @@
 definition,kind,ecosystem,well_scored_roots,roots_with_weak_dependency,share,ci_low,ci_high
-Overall score < 1,overall,CARGO,3,0,0.0,0.0,0.562
-Overall score < 1,overall,NPM,8,0,0.0,0.0,0.324
+Overall score < 1,overall,CARGO,2,0,0.0,0.0,0.658
+Overall score < 1,overall,NPM,10,0,0.0,0.0,0.278
 Overall score < 1,overall,PYPI,17,0,0.0,0.0,0.184
-Overall score < 1,overall,ALL,28,0,0.0,0.0,0.121
-Overall score < 2,overall,CARGO,3,0,0.0,0.0,0.562
-Overall score < 2,overall,NPM,8,1,0.125,0.022,0.471
+Overall score < 1,overall,ALL,29,0,0.0,0.0,0.117
+Overall score < 2,overall,CARGO,2,0,0.0,0.0,0.658
+Overall score < 2,overall,NPM,10,2,0.2,0.057,0.51
 Overall score < 2,overall,PYPI,17,0,0.0,0.0,0.184
-Overall score < 2,overall,ALL,28,1,0.036,0.006,0.177
-Overall score < 3,overall,CARGO,3,0,0.0,0.0,0.562
-Overall score < 3,overall,NPM,8,5,0.625,0.306,0.863
+Overall score < 2,overall,ALL,29,2,0.069,0.019,0.22
+Overall score < 3,overall,CARGO,2,1,0.5,0.095,0.905
+Overall score < 3,overall,NPM,10,5,0.5,0.237,0.763
 Overall score < 3,overall,PYPI,17,0,0.0,0.0,0.184
-Overall score < 3,overall,ALL,28,5,0.179,0.079,0.356
-Overall score < 4,overall,CARGO,3,1,0.333,0.061,0.792
-Overall score < 4,overall,NPM,8,6,0.75,0.409,0.929
+Overall score < 3,overall,ALL,29,6,0.207,0.098,0.384
+Overall score < 4,overall,CARGO,2,1,0.5,0.095,0.905
+Overall score < 4,overall,NPM,10,6,0.6,0.313,0.832
 Overall score < 4,overall,PYPI,17,3,0.176,0.062,0.41
-Overall score < 4,overall,ALL,28,10,0.357,0.207,0.542
-Overall score < 5,overall,CARGO,3,2,0.667,0.208,0.939
-Overall score < 5,overall,NPM,8,6,0.75,0.409,0.929
+Overall score < 4,overall,ALL,29,10,0.345,0.199,0.527
+Overall score < 5,overall,CARGO,2,1,0.5,0.095,0.905
+Overall score < 5,overall,NPM,10,6,0.6,0.313,0.832
 Overall score < 5,overall,PYPI,17,6,0.353,0.173,0.587
-Overall score < 5,overall,ALL,28,14,0.5,0.326,0.674
-Overall score < 6,overall,CARGO,3,2,0.667,0.208,0.939
-Overall score < 6,overall,NPM,8,6,0.75,0.409,0.929
+Overall score < 5,overall,ALL,29,13,0.448,0.284,0.625
+Overall score < 6,overall,CARGO,2,1,0.5,0.095,0.905
+Overall score < 6,overall,NPM,10,6,0.6,0.313,0.832
 Overall score < 6,overall,PYPI,17,8,0.471,0.262,0.69
-Overall score < 6,overall,ALL,28,16,0.571,0.391,0.735
-Overall score < 7,overall,CARGO,3,2,0.667,0.208,0.939
-Overall score < 7,overall,NPM,8,6,0.75,0.409,0.929
+Overall score < 6,overall,ALL,29,15,0.517,0.344,0.686
+Overall score < 7,overall,CARGO,2,1,0.5,0.095,0.905
+Overall score < 7,overall,NPM,10,6,0.6,0.313,0.832
 Overall score < 7,overall,PYPI,17,10,0.588,0.36,0.784
-Overall score < 7,overall,ALL,28,18,0.643,0.458,0.793
-Overall score < 8,overall,CARGO,3,3,1.0,0.438,1.0
-Overall score < 8,overall,NPM,8,6,0.75,0.409,0.929
+Overall score < 7,overall,ALL,29,17,0.586,0.407,0.745
+Overall score < 8,overall,CARGO,2,2,1.0,0.342,1.0
+Overall score < 8,overall,NPM,10,7,0.7,0.397,0.892
 Overall score < 8,overall,PYPI,17,10,0.588,0.36,0.784
-Overall score < 8,overall,ALL,28,19,0.679,0.493,0.821
-Overall score < 9,overall,CARGO,3,3,1.0,0.438,1.0
-Overall score < 9,overall,NPM,8,6,0.75,0.409,0.929
+Overall score < 8,overall,ALL,29,19,0.655,0.473,0.801
+Overall score < 9,overall,CARGO,2,2,1.0,0.342,1.0
+Overall score < 9,overall,NPM,10,7,0.7,0.397,0.892
 Overall score < 9,overall,PYPI,17,13,0.765,0.527,0.904
-Overall score < 9,overall,ALL,28,22,0.786,0.605,0.898
-Binary-Artifacts low (0-4),check,CARGO,3,1,0.333,0.061,0.792
-Binary-Artifacts low (0-4),check,NPM,8,1,0.125,0.022,0.471
+Overall score < 9,overall,ALL,29,22,0.759,0.579,0.878
+Binary-Artifacts low (0-4),check,CARGO,2,0,0.0,0.0,0.658
+Binary-Artifacts low (0-4),check,NPM,10,1,0.1,0.018,0.404
 Binary-Artifacts low (0-4),check,PYPI,17,6,0.353,0.173,0.587
-Binary-Artifacts low (0-4),check,ALL,28,8,0.286,0.153,0.471
-Branch-Protection low (0-4),check,CARGO,3,2,0.667,0.208,0.939
-Branch-Protection low (0-4),check,NPM,8,6,0.75,0.409,0.929
+Binary-Artifacts low (0-4),check,ALL,29,7,0.241,0.122,0.421
+Branch-Protection low (0-4),check,CARGO,2,1,0.5,0.095,0.905
+Branch-Protection low (0-4),check,NPM,10,6,0.6,0.313,0.832
 Branch-Protection low (0-4),check,PYPI,17,11,0.647,0.413,0.827
-Branch-Protection low (0-4),check,ALL,28,19,0.679,0.493,0.821
-CI-Tests low (0-4),check,CARGO,3,0,0.0,0.0,0.562
-CI-Tests low (0-4),check,NPM,8,2,0.25,0.071,0.591
+Branch-Protection low (0-4),check,ALL,29,18,0.621,0.44,0.773
+CI-Tests low (0-4),check,CARGO,2,0,0.0,0.0,0.658
+CI-Tests low (0-4),check,NPM,10,2,0.2,0.057,0.51
 CI-Tests low (0-4),check,PYPI,17,1,0.059,0.01,0.27
-CI-Tests low (0-4),check,ALL,28,3,0.107,0.037,0.272
-CII-Best-Practices low (0-4),check,CARGO,3,3,1.0,0.438,1.0
-CII-Best-Practices low (0-4),check,NPM,8,6,0.75,0.409,0.929
+CI-Tests low (0-4),check,ALL,29,3,0.103,0.036,0.264
+CII-Best-Practices low (0-4),check,CARGO,2,2,1.0,0.342,1.0
+CII-Best-Practices low (0-4),check,NPM,10,7,0.7,0.397,0.892
 CII-Best-Practices low (0-4),check,PYPI,17,13,0.765,0.527,0.904
-CII-Best-Practices low (0-4),check,ALL,28,22,0.786,0.605,0.898
-Code-Review low (0-4),check,CARGO,3,2,0.667,0.208,0.939
-Code-Review low (0-4),check,NPM,8,6,0.75,0.409,0.929
+CII-Best-Practices low (0-4),check,ALL,29,22,0.759,0.579,0.878
+Code-Review low (0-4),check,CARGO,2,1,0.5,0.095,0.905
+Code-Review low (0-4),check,NPM,10,6,0.6,0.313,0.832
 Code-Review low (0-4),check,PYPI,17,10,0.588,0.36,0.784
-Code-Review low (0-4),check,ALL,28,18,0.643,0.458,0.793
-Contributors low (0-4),check,CARGO,3,0,0.0,0.0,0.562
-Contributors low (0-4),check,NPM,8,0,0.0,0.0,0.324
+Code-Review low (0-4),check,ALL,29,17,0.586,0.407,0.745
+Contributors low (0-4),check,CARGO,2,0,0.0,0.0,0.658
+Contributors low (0-4),check,NPM,10,0,0.0,0.0,0.278
 Contributors low (0-4),check,PYPI,17,0,0.0,0.0,0.184
-Contributors low (0-4),check,ALL,28,0,0.0,0.0,0.121
-Dangerous-Workflow low (0-4),check,CARGO,3,0,0.0,0.0,0.562
-Dangerous-Workflow low (0-4),check,NPM,8,0,0.0,0.0,0.324
+Contributors low (0-4),check,ALL,29,0,0.0,0.0,0.117
+Dangerous-Workflow low (0-4),check,CARGO,2,0,0.0,0.0,0.658
+Dangerous-Workflow low (0-4),check,NPM,10,0,0.0,0.0,0.278
 Dangerous-Workflow low (0-4),check,PYPI,17,0,0.0,0.0,0.184
-Dangerous-Workflow low (0-4),check,ALL,28,0,0.0,0.0,0.121
-Dependency-Update-Tool low (0-4),check,CARGO,3,0,0.0,0.0,0.562
-Dependency-Update-Tool low (0-4),check,NPM,8,1,0.125,0.022,0.471
-Dependency-Update-Tool low (0-4),check,PYPI,17,1,0.059,0.01,0.27
-Dependency-Update-Tool low (0-4),check,ALL,28,2,0.071,0.02,0.226
-Fuzzing low (0-4),check,CARGO,3,2,0.667,0.208,0.939
-Fuzzing low (0-4),check,NPM,8,6,0.75,0.409,0.929
+Dangerous-Workflow low (0-4),check,ALL,29,0,0.0,0.0,0.117
+Dependency-Update-Tool low (0-4),check,CARGO,2,0,0.0,0.0,0.658
+Dependency-Update-Tool low (0-4),check,NPM,10,0,0.0,0.0,0.278
+Dependency-Update-Tool low (0-4),check,PYPI,17,0,0.0,0.0,0.184
+Dependency-Update-Tool low (0-4),check,ALL,29,0,0.0,0.0,0.117
+Fuzzing low (0-4),check,CARGO,2,1,0.5,0.095,0.905
+Fuzzing low (0-4),check,NPM,10,6,0.6,0.313,0.832
 Fuzzing low (0-4),check,PYPI,17,10,0.588,0.36,0.784
-Fuzzing low (0-4),check,ALL,28,18,0.643,0.458,0.793
-License low (0-4),check,CARGO,3,0,0.0,0.0,0.562
-License low (0-4),check,NPM,8,1,0.125,0.022,0.471
+Fuzzing low (0-4),check,ALL,29,17,0.586,0.407,0.745
+License low (0-4),check,CARGO,2,0,0.0,0.0,0.658
+License low (0-4),check,NPM,10,2,0.2,0.057,0.51
 License low (0-4),check,PYPI,17,1,0.059,0.01,0.27
-License low (0-4),check,ALL,28,2,0.071,0.02,0.226
-Maintained low (0-4),check,CARGO,3,2,0.667,0.208,0.939
-Maintained low (0-4),check,NPM,8,6,0.75,0.409,0.929
+License low (0-4),check,ALL,29,3,0.103,0.036,0.264
+Maintained low (0-4),check,CARGO,2,1,0.5,0.095,0.905
+Maintained low (0-4),check,NPM,10,6,0.6,0.313,0.832
 Maintained low (0-4),check,PYPI,17,7,0.412,0.216,0.64
-Maintained low (0-4),check,ALL,28,15,0.536,0.358,0.705
-Packaging low (0-4),check,CARGO,3,0,0.0,0.0,0.562
-Packaging low (0-4),check,NPM,8,0,0.0,0.0,0.324
+Maintained low (0-4),check,ALL,29,14,0.483,0.314,0.656
+Packaging low (0-4),check,CARGO,2,0,0.0,0.0,0.658
+Packaging low (0-4),check,NPM,10,0,0.0,0.0,0.278
 Packaging low (0-4),check,PYPI,17,0,0.0,0.0,0.184
-Packaging low (0-4),check,ALL,28,0,0.0,0.0,0.121
-Pinned-Dependencies low (0-4),check,CARGO,3,2,0.667,0.208,0.939
-Pinned-Dependencies low (0-4),check,NPM,8,6,0.75,0.409,0.929
+Packaging low (0-4),check,ALL,29,0,0.0,0.0,0.117
+Pinned-Dependencies low (0-4),check,CARGO,2,1,0.5,0.095,0.905
+Pinned-Dependencies low (0-4),check,NPM,10,6,0.6,0.313,0.832
 Pinned-Dependencies low (0-4),check,PYPI,17,11,0.647,0.413,0.827
-Pinned-Dependencies low (0-4),check,ALL,28,19,0.679,0.493,0.821
-SAST low (0-4),check,CARGO,3,3,1.0,0.438,1.0
-SAST low (0-4),check,NPM,8,6,0.75,0.409,0.929
+Pinned-Dependencies low (0-4),check,ALL,29,18,0.621,0.44,0.773
+SAST low (0-4),check,CARGO,2,2,1.0,0.342,1.0
+SAST low (0-4),check,NPM,10,6,0.6,0.313,0.832
 SAST low (0-4),check,PYPI,17,11,0.647,0.413,0.827
-SAST low (0-4),check,ALL,28,20,0.714,0.529,0.847
-Security-Policy low (0-4),check,CARGO,3,2,0.667,0.208,0.939
-Security-Policy low (0-4),check,NPM,8,6,0.75,0.409,0.929
+SAST low (0-4),check,ALL,29,19,0.655,0.473,0.801
+Security-Policy low (0-4),check,CARGO,2,1,0.5,0.095,0.905
+Security-Policy low (0-4),check,NPM,10,6,0.6,0.313,0.832
 Security-Policy low (0-4),check,PYPI,17,9,0.529,0.31,0.738
-Security-Policy low (0-4),check,ALL,28,17,0.607,0.424,0.764
-Signed-Releases low (0-4),check,CARGO,3,0,0.0,0.0,0.562
-Signed-Releases low (0-4),check,NPM,8,0,0.0,0.0,0.324
+Security-Policy low (0-4),check,ALL,29,16,0.552,0.375,0.716
+Signed-Releases low (0-4),check,CARGO,2,0,0.0,0.0,0.658
+Signed-Releases low (0-4),check,NPM,10,1,0.1,0.018,0.404
 Signed-Releases low (0-4),check,PYPI,17,6,0.353,0.173,0.587
-Signed-Releases low (0-4),check,ALL,28,6,0.214,0.102,0.395
-Token-Permissions low (0-4),check,CARGO,3,3,1.0,0.438,1.0
-Token-Permissions low (0-4),check,NPM,8,6,0.75,0.409,0.929
+Signed-Releases low (0-4),check,ALL,29,7,0.241,0.122,0.421
+Token-Permissions low (0-4),check,CARGO,2,2,1.0,0.342,1.0
+Token-Permissions low (0-4),check,NPM,10,7,0.7,0.397,0.892
 Token-Permissions low (0-4),check,PYPI,17,7,0.412,0.216,0.64
-Token-Permissions low (0-4),check,ALL,28,16,0.571,0.391,0.735
-Vulnerabilities low (0-4),check,CARGO,3,0,0.0,0.0,0.562
-Vulnerabilities low (0-4),check,NPM,8,1,0.125,0.022,0.471
+Token-Permissions low (0-4),check,ALL,29,16,0.552,0.375,0.716
+Vulnerabilities low (0-4),check,CARGO,2,0,0.0,0.0,0.658
+Vulnerabilities low (0-4),check,NPM,10,1,0.1,0.018,0.404
 Vulnerabilities low (0-4),check,PYPI,17,1,0.059,0.01,0.27
-Vulnerabilities low (0-4),check,ALL,28,2,0.071,0.02,0.226
-Known OSV vulnerability in the used version,osv,CARGO,3,1,0.333,0.061,0.792
-Known OSV vulnerability in the used version,osv,NPM,8,3,0.375,0.137,0.694
+Vulnerabilities low (0-4),check,ALL,29,2,0.069,0.019,0.22
+Known OSV vulnerability in the used version,osv,CARGO,2,0,0.0,0.0,0.658
+Known OSV vulnerability in the used version,osv,NPM,10,3,0.3,0.108,0.603
 Known OSV vulnerability in the used version,osv,PYPI,17,1,0.059,0.01,0.27
-Known OSV vulnerability in the used version,osv,ALL,28,5,0.179,0.079,0.356
-Overall < 4 OR known OSV vulnerability,combined,CARGO,3,2,0.667,0.208,0.939
-Overall < 4 OR known OSV vulnerability,combined,NPM,8,6,0.75,0.409,0.929
+Known OSV vulnerability in the used version,osv,ALL,29,4,0.138,0.055,0.306
+Overall < 4 OR known OSV vulnerability,combined,CARGO,2,1,0.5,0.095,0.905
+Overall < 4 OR known OSV vulnerability,combined,NPM,10,6,0.6,0.313,0.832
 Overall < 4 OR known OSV vulnerability,combined,PYPI,17,3,0.176,0.062,0.41
-Overall < 4 OR known OSV vulnerability,combined,ALL,28,11,0.393,0.236,0.576
+Overall < 4 OR known OSV vulnerability,combined,ALL,29,10,0.345,0.199,0.527
