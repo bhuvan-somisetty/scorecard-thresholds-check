@@ -74,7 +74,7 @@ question 1 (which checks fail most often, per ecosystem) and fair reporting.
    PyPI 70%). The lookup retries with the repository name deps.dev reports, because the API matches
    names case-sensitively.
 5. **Vulnerabilities:** OSV `querybatch` for the exact version used.
-6. **Well-scored root:** overall Scorecard score 7 or higher. 29 roots (PyPI 17, npm 9, crates.io 3).
+6. **Well-scored root:** overall Scorecard score 7 or higher. 29 roots (PyPI 17, npm 10, crates.io 2).
 7. **Definitions:** overall score below 1 to 9; each single check low (0 to 4, the same cut as
    scorecard-check-map); a known OSV vulnerability; and overall below 4 or a known OSV vulnerability.
    A dependency with no Scorecard result, or a check that is missing or -1, counts as no data, never as weak.
