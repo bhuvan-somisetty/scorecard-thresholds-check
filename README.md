@@ -12,23 +12,23 @@ Full tables: [`results.md`](results.md) · Data: [`data/`](data)
 ## Key findings (data from 2026-12-11)
 
 - **The cut-off moves the answer more than anything else.** Across all three ecosystems, the share of
-  well-scored roots with at least one weak dependency is 21% when weak means an overall score below 3,
-  35% below 4, 45% below 5 and 76% below 9. The steepest change is between 3 and 5.
+  well-scored roots with at least one weak dependency is 20% when weak means an overall score below 3,
+  33% below 4, 43% below 5 and 73% below 9. The steepest change is between 3 and 5.
 - **One global cut-off hides ecosystem differences.** At "overall below 3", 50% of well-scored npm roots
   already have a weak dependency (95% interval 24-76%) against 0% of PyPI roots (0-18%). The intervals
   don't overlap.
 - **Overall score and single checks point at different packages.** The weak packages flagged by a single
   low check overlap only partly with those flagged by "overall below 4" (Jaccard 0.65 for Maintained,
-  0.51 for Code-Review, 0.49 for SAST, 0.44 for Branch-Protection, 0.25 for Pinned-Dependencies and
+  0.51 for Code-Review, 0.48 for SAST, 0.43 for Branch-Protection, 0.25 for Pinned-Dependencies and
   0.21 for Token-Permissions). Choosing between the overall score and individual checks changes which
   packages a report names, not only how many.
 - **Take vulnerabilities from OSV, not from the Scorecard check.** Scorecard's Vulnerabilities check is
   present for only 2% of dependencies in the public API. OSV, queried for the exact version each root
-  uses, finds a known vulnerability under 14% of well-scored roots, against 7% from the check.
+  uses, finds a known vulnerability under 13% of well-scored roots, against 7% from the check.
 - **Some checks are mostly missing from the public API.** CI-Tests, Contributors, Dependency-Update-Tool,
   Signed-Releases and Vulnerabilities have data for 3% or less of dependencies, Packaging for 13%. Their
   near-zero shares mean no data, not low risk, so they shouldn't be used as thresholds on API data alone.
-- **Checks that almost everything fails don't separate anything.** CII-Best-Practices (76%) and SAST (66%)
+- **Checks that almost everything fails don't separate anything.** CII-Best-Practices (73%) and SAST (63%)
   flag most well-scored roots, so on their own they say little about which dependencies need help.
 
 ![Same question with one Scorecard check at a time](docs/single-checks.png)
@@ -40,7 +40,13 @@ an old result instead of nothing (`microsoft/tslib` returns a result from 2022, 
 November 2026). Lookups now ask with the name deps.dev reports first, and results older than 90 days count
 as no data (16 repositories). The numbers above are from the corrected run on fresh data; every finding
 still holds, with smaller shares. The same casing problem was found in the community pilot in
-[ossf/wg-bear#40](https://github.com/ossf/wg-bear/pull/40).
+[ossf/wg-bear#40](https://github.com/ossf/wg-bear/pull/40). *2026-12-29:* the Scorecard API also answers 404
+for repos it has a result for, from its cache and on fresh requests
+([ossf/scorecard-webapp#1087](https://github.com/ossf/scorecard-webapp/issues/1087), found by
+[@YajatGupta07](https://github.com/YajatGupta07) in [ossf/wg-bear#101](https://github.com/ossf/wg-bear/issues/101)).
+Each 404 is now asked again up to 10 times with a new query string, and only counted as no data if all
+of them are 404. On the 2026-12-11 data this fills in 15 repositories, including the roots `click`, `jinja2`
+and `certifi`, so there are 30 well-scored roots instead of 29 (`click` is new). The findings hold.
 
 ## Suggestion for the study
 
@@ -71,10 +77,11 @@ question 1 (which checks fail most often, per ecosystem) and fair reporting.
    root, 2,128 unique.
 4. **Scores:** each dependency's GitHub repo from its deps.dev source-repo link, and that repo's latest
    result from the public Scorecard API. 82% of unique dependency versions have one (npm 85%, crates.io 79%,
-   PyPI 70%). The lookup retries with the repository name deps.dev reports, because the API matches
-   names case-sensitively.
+   PyPI 72%). The lookup retries with the repository name deps.dev reports, because the API matches
+   names case-sensitively, and asks again up to 10 times on a 404, because the API sometimes answers
+   404 for a repo it has scored.
 5. **Vulnerabilities:** OSV `querybatch` for the exact version used.
-6. **Well-scored root:** overall Scorecard score 7 or higher. 29 roots (PyPI 17, npm 10, crates.io 2).
+6. **Well-scored root:** overall Scorecard score 7 or higher. 30 roots (PyPI 18, npm 10, crates.io 2).
 7. **Definitions:** overall score below 1 to 9; each single check low (0 to 4, the same cut as
    scorecard-check-map); a known OSV vulnerability; and overall below 4 or a known OSV vulnerability.
    A dependency with no Scorecard result, or a check that is missing or -1, counts as no data, never as weak.
@@ -83,7 +90,7 @@ question 1 (which checks fail most often, per ecosystem) and fair reporting.
 
 ## Limits
 
-- 29 well-scored roots is enough to see the large effects above, not small ones. crates.io has only 2, so
+- 30 well-scored roots is enough to see the large effects above, not small ones. crates.io has only 2, so
   its numbers are shown but not interpreted.
 - deps.dev resolves the dependency graph of a published release, not a project's lockfile, so the versions
   are what a fresh install would get today.
@@ -111,7 +118,9 @@ python -m unittest discover -s tests -t .
 ```
 
 No login or API key is needed. API responses are cached (set `BEAR_CACHE` to choose the folder), so a
-rerun with a warm cache rebuilds every number, chart and the page in about a minute.
+rerun with a warm cache rebuilds every number, chart and the page in about a minute. Scorecard 404s are not
+cached, so a rerun asks for them again. Set `BEAR_RUN_DATE=2026-12-11` to keep the 90-day window of the
+published data.
 
 ## License
 
