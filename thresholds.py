@@ -61,7 +61,32 @@ _MEM = {}
 _IO = threading.Lock()
 
 
-def get_json(url, data=None):
+_FAILED = object()
+
+
+def _fetch(url, body):
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json",
+                                                          "User-Agent": "bear-thresholds-check"})
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            time.sleep(2 * (attempt + 1))
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
+            time.sleep(2 * (attempt + 1))  # dropped connections are retried, never cached
+    return _FAILED
+
+
+def get_json(url, data=None, tries_404=1):
+    """Cached JSON request; a 404 gives None.
+
+    With tries_404 > 1 every try adds a new query string, so the server's cache is skipped,
+    and a 404 is asked again up to tries_404 times. A 404 on every try is not cached, so a
+    rerun asks again.
+    """
     raw = url + (json.dumps(data, sort_keys=True) if data else "")
     path = os.path.join(CACHE, hashlib.sha256(raw.encode()).hexdigest() + ".json")
     if path in _MEM:
@@ -70,26 +95,19 @@ def get_json(url, data=None):
         if os.path.exists(path):
             try:
                 with open(path, encoding="utf-8") as f:
-                    _MEM[path] = json.load(f)
-                    return _MEM[path]
+                    cached = json.load(f)
+                if cached is not None or tries_404 == 1:
+                    _MEM[path] = cached
+                    return cached
             except (json.JSONDecodeError, OSError):
                 pass
     body = json.dumps(data).encode() if data is not None else None
-    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json",
-                                                          "User-Agent": "bear-thresholds-check"})
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                out = json.load(r)
+    for _ in range(tries_404):
+        fresh = f"{url}{'&' if '?' in url else '?'}nocache={os.urandom(8).hex()}" if tries_404 > 1 else url
+        out = _fetch(fresh, body)
+        if out is not None:
             break
-        except urllib.error.HTTPError as e:
-            if e.code == 404:
-                out = None
-                break
-            time.sleep(2 * (attempt + 1))
-        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
-            time.sleep(2 * (attempt + 1))  # dropped connections are retried, never cached
-    else:
+    if out is _FAILED or (out is None and tries_404 > 1):
         return None
     _MEM[path] = out
     with _IO:
@@ -146,6 +164,10 @@ def source_repo(system, name, version):
 
 MAX_AGE_DAYS = 90  # same freshness rule as scorecard-check-map
 STALE = set()  # repos whose latest Scorecard result is older than MAX_AGE_DAYS
+# The Scorecard API sometimes answers 404 for a repo it has a result for, from its cache and
+# on fresh requests too (ossf/scorecard-webapp#1087), so a repo only counts as unscored after
+# this many 404s in a row.
+SCORECARD_TRIES = 10
 
 
 def canonical_name(repo):
@@ -163,9 +185,9 @@ def scorecard(repo, today=None):
     # from 2022 while github.com/Microsoft/tslib returns this month's. So ask with deps.dev's
     # casing first, and count results older than MAX_AGE_DAYS as no data.
     name = canonical_name(repo)
-    sc = get_json(f"https://api.securityscorecards.dev/projects/{name}")
+    sc = get_json(f"https://api.securityscorecards.dev/projects/{name}", tries_404=SCORECARD_TRIES)
     if (not sc or "score" not in sc) and name != repo:
-        sc = get_json(f"https://api.securityscorecards.dev/projects/{repo}")
+        sc = get_json(f"https://api.securityscorecards.dev/projects/{repo}", tries_404=SCORECARD_TRIES)
     if not sc or "score" not in sc:
         return None
     day = (sc.get("date") or "")[:10]
