@@ -164,6 +164,9 @@ def source_repo(system, name, version):
 
 MAX_AGE_DAYS = 90  # same freshness rule as scorecard-check-map
 STALE = set()  # repos whose latest Scorecard result is older than MAX_AGE_DAYS
+# Scorecard results are aged against this day. Set BEAR_RUN_DATE to the day the cached data
+# was collected, so a rerun on a warm cache keeps the same 90-day window.
+RUN_DATE = datetime.date.fromisoformat(os.environ.get("BEAR_RUN_DATE") or datetime.date.today().isoformat())
 # The Scorecard API sometimes answers 404 for a repo it has a result for, from its cache and
 # on fresh requests too (ossf/scorecard-webapp#1087), so a repo only counts as unscored after
 # this many 404s in a row.
@@ -191,7 +194,7 @@ def scorecard(repo, today=None):
     if not sc or "score" not in sc:
         return None
     day = (sc.get("date") or "")[:10]
-    if day and ((today or datetime.date.today()) - datetime.date.fromisoformat(day)).days > MAX_AGE_DAYS:
+    if day and ((today or RUN_DATE) - datetime.date.fromisoformat(day)).days > MAX_AGE_DAYS:
         STALE.add(repo)
         return None
     return {"score": sc["score"], "date": sc.get("date"),
@@ -451,7 +454,7 @@ def write_page(rows_roots, info, checks, well, results, flagged):
     with open(os.path.join(HERE, "page_template.html"), encoding="utf-8") as f:
         html = f.read()
     html = (html.replace("__DATA__", json.dumps(data))
-                .replace("__DATE__", time.strftime("%Y-%m-%d"))
+                .replace("__DATE__", RUN_DATE.isoformat())
                 .replace("__SITE_URL__", SITE_URL)
                 .replace("__REPO_URL__", REPO_URL))
     with open(os.path.join(HERE, "docs", "index.html"), "w", encoding="utf-8") as f:
