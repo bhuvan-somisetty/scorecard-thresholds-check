@@ -54,6 +54,33 @@ class ScorecardCasingTest(unittest.TestCase):
         self.assertIn("github.com/a/b", t.STALE)
 
 
+class Retry404Test(unittest.TestCase):
+    def test_wrong_404_is_retried_with_a_new_query_string(self):
+        url = "https://api.securityscorecards.dev/projects/github.com/retry/hit"
+        with mock.patch.object(t, "_fetch", side_effect=[None, None, {"score": 6.0}]) as f:
+            self.assertEqual(t.get_json(url, tries_404=10), {"score": 6.0})
+        asked = [c.args[0] for c in f.call_args_list]
+        self.assertEqual(len(asked), 3)
+        self.assertEqual(len(set(asked)), 3)
+        self.assertTrue(all(a.startswith(url + "?nocache=") for a in asked))
+
+    def test_missing_after_every_try_is_not_cached(self):
+        url = "https://api.securityscorecards.dev/projects/github.com/retry/miss"
+        with mock.patch.object(t, "_fetch", return_value=None) as f:
+            self.assertIsNone(t.get_json(url, tries_404=10))
+            self.assertIsNone(t.get_json(url, tries_404=10))
+        self.assertEqual(f.call_count, 20)
+
+    def test_404_cached_by_an_older_run_is_asked_again(self):
+        import hashlib
+        import json
+        url = "https://api.securityscorecards.dev/projects/github.com/retry/old-miss"
+        with open(os.path.join(t.CACHE, hashlib.sha256(url.encode()).hexdigest() + ".json"), "w") as fh:
+            json.dump(None, fh)
+        with mock.patch.object(t, "_fetch", return_value={"score": 7.3}):
+            self.assertEqual(t.get_json(url, tries_404=10), {"score": 7.3})
+
+
 class WilsonTest(unittest.TestCase):
     def test_bounds_hold_the_point_estimate(self):
         lo, hi = t.wilson(6, 12)
