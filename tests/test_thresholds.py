@@ -22,7 +22,7 @@ class ScorecardCasingTest(unittest.TestCase):
             "https://api.securityscorecards.dev/projects/github.com/BurntSushi/bstr":
                 {"score": 6.1, "checks": [{"name": "Maintained", "score": 10}]},
         }
-        with mock.patch.object(t, "get_json", side_effect=lambda url, data=None: responses.get(url)):
+        with mock.patch.object(t, "get_json", side_effect=lambda url, data=None, **kw: responses.get(url)):
             card = t.scorecard("github.com/burntsushi/bstr")
         self.assertEqual(card["score"], 6.1)
         self.assertEqual(card["checks"], {"Maintained": 10})
@@ -42,14 +42,14 @@ class ScorecardCasingTest(unittest.TestCase):
             "https://api.securityscorecards.dev/projects/github.com/Microsoft/tslib":
                 {"score": 8.1, "date": "2026-11-30", "checks": []},
         }
-        with mock.patch.object(t, "get_json", side_effect=lambda url, data=None: responses.get(url)):
+        with mock.patch.object(t, "get_json", side_effect=lambda url, data=None, **kw: responses.get(url)):
             card = t.scorecard("github.com/microsoft/tslib", today=datetime.date(2026, 12, 11))
         self.assertEqual(card["score"], 8.1)
 
     def test_old_result_counts_as_no_data(self):
         import datetime
         old = {"score": 5.5, "date": "2022-08-15", "checks": []}
-        with mock.patch.object(t, "get_json", side_effect=lambda url, data=None: old if "securityscorecards" in url else None):
+        with mock.patch.object(t, "get_json", side_effect=lambda url, data=None, **kw: old if "securityscorecards" in url else None):
             self.assertIsNone(t.scorecard("github.com/a/b", today=datetime.date(2026, 12, 11)))
         self.assertIn("github.com/a/b", t.STALE)
 
