@@ -65,8 +65,10 @@ _FAILED = object()
 
 
 def _fetch(url, body):
-    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json",
-                                                          "User-Agent": "bear-thresholds-check"})
+    headers = {"Content-Type": "application/json", "User-Agent": "bear-thresholds-check"}
+    if url.startswith("https://api.github.com/") and os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    req = urllib.request.Request(url, data=body, headers=headers)
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -152,14 +154,21 @@ def dependencies(system, name, version):
     return nodes
 
 
-def source_repo(system, name, version):
+def repo_links(system, name, version):
+    """GitHub repos in a version's SOURCE_REPO links, in order and with their own casing."""
     v = get_json(f"https://api.deps.dev/v3/systems/{system}/packages/{q(name)}/versions/{q(version)}")
+    out = []
     for link in (v or {}).get("links", []):
         if link.get("label") == "SOURCE_REPO":
             m = re.search(r"github\.com[/:]([^/\s]+)/([^/\s#?]+)", link.get("url", ""))
             if m:
-                return f"github.com/{m.group(1)}/{m.group(2).removesuffix('.git')}".lower()
-    return None
+                out.append(f"github.com/{m.group(1)}/{m.group(2).removesuffix('.git')}")
+    return out
+
+
+def source_repo(system, name, version):
+    links = repo_links(system, name, version)
+    return links[0].lower() if links else None
 
 
 MAX_AGE_DAYS = 90  # same freshness rule as scorecard-check-map
