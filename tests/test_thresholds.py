@@ -81,6 +81,48 @@ class Retry404Test(unittest.TestCase):
             self.assertEqual(t.get_json(url, tries_404=10), {"score": 7.3})
 
 
+class OldNameTest(unittest.TestCase):
+    DEPS = "https://api.deps.dev/v3/systems/NPM/packages/react"
+
+    def responses(self, redirect_to):
+        link = lambda repo: {"links": [{"label": "SOURCE_REPO", "url": f"git+https://{repo}.git"}]}
+        return {
+            self.DEPS: {"versions": [{"versionKey": {"version": "0.14.0"}, "publishedAt": "2015-10-07"},
+                                     {"versionKey": {"version": "19.1.10"}, "publishedAt": "2026-11-20"}]},
+            self.DEPS + "/versions/0.14.0": link("github.com/facebook/react"),
+            self.DEPS + "/versions/19.1.10": link("github.com/react/react"),
+            "https://api.github.com/repos/facebook/react": {"full_name": redirect_to},
+            "https://api.securityscorecards.dev/projects/github.com/facebook/react":
+                {"score": 7.3, "date": "2026-12-14", "checks": []},
+        }
+
+    def test_score_found_under_the_name_github_redirects(self):
+        import datetime
+        responses = self.responses("react/react")
+        with mock.patch.object(t, "get_json", side_effect=lambda url, data=None, **kw: responses.get(url)),                 mock.patch.object(t, "RUN_DATE", datetime.date(2026, 12, 11)):
+            card = t.scorecard_by_old_name("github.com/react/react", {("NPM", "react")})
+        self.assertEqual(card["score"], 7.3)
+        self.assertEqual(t.OLD_NAMES["github.com/react/react"], "github.com/facebook/react")
+
+    def test_old_name_of_another_repo_is_not_used(self):
+        responses = self.responses("someone/else")
+        with mock.patch.object(t, "get_json", side_effect=lambda url, data=None, **kw: responses.get(url)):
+            self.assertIsNone(t.scorecard_by_old_name("github.com/react/react", {("NPM", "react")}))
+
+    def test_fills_roots_and_dependencies_but_not_stale_repos(self):
+        card = {"score": 7.3, "checks": {}}
+        roots = [{"system": "NPM", "name": "react", "repo": "github.com/react/react", "scorecard": None}]
+        info = {("NPM", "react-dom", "19.1.10"): {"repo": "github.com/react/react", "scorecard": None},
+                ("NPM", "old", "1.0.0"): {"repo": "github.com/old/old", "scorecard": None}}
+        t.STALE.add("github.com/old/old")
+        with mock.patch.object(t, "scorecard_by_old_name", return_value=card) as f:
+            t.fill_old_names(roots, info)
+        self.assertEqual([c.args[0] for c in f.call_args_list], ["github.com/react/react"])
+        self.assertEqual(roots[0]["scorecard"], card)
+        self.assertEqual(info[("NPM", "react-dom", "19.1.10")]["scorecard"], card)
+        self.assertIsNone(info[("NPM", "old", "1.0.0")]["scorecard"])
+
+
 class WilsonTest(unittest.TestCase):
     def test_bounds_hold_the_point_estimate(self):
         lo, hi = t.wilson(6, 12)
