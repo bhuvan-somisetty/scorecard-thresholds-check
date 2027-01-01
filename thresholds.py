@@ -189,7 +189,7 @@ def canonical_name(repo):
     return name if name and name.lower() == repo.lower() else repo
 
 
-def scorecard(repo, today=None):
+def scorecard(repo, today=None, note_stale=True):
     if not repo:
         return None
     # Repo keys are lowercase, but the Scorecard API matches names case-sensitively:
@@ -204,10 +204,48 @@ def scorecard(repo, today=None):
         return None
     day = (sc.get("date") or "")[:10]
     if day and ((today or RUN_DATE) - datetime.date.fromisoformat(day)).days > MAX_AGE_DAYS:
-        STALE.add(repo)
+        if note_stale:
+            STALE.add(repo)
         return None
     return {"score": sc["score"], "date": sc.get("date"),
             "checks": {c["name"]: c["score"] for c in sc.get("checks", [])}}
+
+
+OLD_NAME_RELEASES = 12  # releases read per package when looking for a repo's old names
+OLD_NAMES = {}  # repo -> the old name its Scorecard result was found under
+
+
+def old_repo_names(system, name):
+    """Repo names a package linked in earlier releases, from a spread of its releases."""
+    pkg = get_json(f"https://api.deps.dev/v3/systems/{system}/packages/{q(name)}")
+    versions = sorted((pkg or {}).get("versions", []), key=lambda v: v.get("publishedAt", ""))
+    step = max(1, -(-len(versions) // OLD_NAME_RELEASES))
+    names = {}
+    for v in versions[::step]:
+        for repo in repo_links(system, name, v["versionKey"]["version"]):
+            names.setdefault(repo.lower(), repo)
+    return list(names.values())
+
+
+def github_name(repo):
+    """Where GitHub sends this repo name now (it redirects renamed and moved repos)."""
+    owner, name = repo.split("/")[1:3]
+    gh = get_json(f"https://api.github.com/repos/{q(owner)}/{q(name)}")
+    return f"github.com/{gh['full_name']}".lower() if gh and gh.get("full_name") else None
+
+
+def scorecard_by_old_name(repo, packages):
+    """A repo that moved can have its Scorecard result only under the old name
+    (github.com/react/react has none, github.com/facebook/react has one). Try the names the
+    packages linked in earlier releases, if GitHub redirects them to this repo."""
+    for system, name in sorted(packages):
+        for old in old_repo_names(system, name):
+            if old.lower() != repo and github_name(old) == repo:
+                card = scorecard(old, note_stale=False)
+                if card:
+                    OLD_NAMES[repo] = old
+                    return card
+    return None
 
 
 def vulns(system, pairs):
@@ -253,6 +291,7 @@ def collect():
             vv = vulns(system, pairs)
             for p, repo, card in zip(pairs, repos, cards):
                 info[(system, *p)] = {"repo": repo, "scorecard": card, "vulns": vv.get(p, [])}
+    fill_old_names(rows_roots, info)
     checks = sorted({c for d in info.values() if d["scorecard"] for c in d["scorecard"]["checks"]})
     for r in rows_roots:
         for n, v, rel in r["deps"]:
@@ -264,6 +303,26 @@ def collect():
             row["vulns"] = " ".join(d["vulns"])
             rows_deps.append(row)
     return rows_roots, rows_deps, info, checks
+
+
+def fill_old_names(rows_roots, info):
+    """Look up repos with no Scorecard result (not ones with only an old result) under their old names."""
+    missing = defaultdict(set)
+    for r in rows_roots:
+        if r["repo"] and not r["scorecard"] and r["repo"] not in STALE:
+            missing[r["repo"]].add((r["system"], r["name"]))
+    for (system, name, _), d in info.items():
+        if d["repo"] and not d["scorecard"] and d["repo"] not in STALE:
+            missing[d["repo"]].add((system, name))
+    repos = sorted(missing)
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        cards = dict(zip(repos, ex.map(lambda repo: scorecard_by_old_name(repo, missing[repo]), repos)))
+    for r in rows_roots:
+        if r["repo"] and not r["scorecard"]:
+            r["scorecard"] = cards.get(r["repo"])
+    for d in info.values():
+        if d["repo"] and not d["scorecard"]:
+            d["scorecard"] = cards.get(d["repo"])
 
 
 # Each definition says when a dependency counts as weak. None means "no data".
@@ -345,6 +404,7 @@ def analyse(rows_roots, info, checks, well, results, flagged):
                  ", ".join(f"{s} {with_card[s]} of {per_system[s]} ({100 * with_card[s] / per_system[s]:.0f}%)"
                            for s in sorted(per_system)))
     lines.append(f"- Scorecard results older than {MAX_AGE_DAYS} days, counted as no data: {len(STALE)} repositories")
+    lines.append(f"- Repos whose Scorecard result was found under an old name GitHub redirects: {len(OLD_NAMES)}")
     lines.append("")
     systems = sorted(well_by)
     by = {(r["definition"], r["ecosystem"]): r for r in results}
