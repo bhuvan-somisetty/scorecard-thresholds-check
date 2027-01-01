@@ -1,13 +1,13 @@
 system,name,version,repo,score,scorecard_date,dependency_count
 NPM,typescript,7.0.2,github.com/microsoft/typescript,7.3,2026-11-30,20
 NPM,eslint,10.14.0,github.com/eslint/eslint,6.6,2026-11-30,76
-NPM,react,19.1.10,github.com/react/react,,,0
+NPM,react,19.1.10,github.com/react/react,7.3,2026-11-30,0
 NPM,mocha,12.0.3,github.com/mochajs/mocha,6.2,2026-11-30,24
 NPM,@types/node,26.6.11,github.com/definitelytyped/definitelytyped,6.6,2026-12-07,1
-NPM,jest,30.5.2,github.com/jestjs/jest,,,323
+NPM,jest,30.5.2,github.com/jestjs/jest,5.8,2026-11-30,323
 NPM,prettier,3.9.10,github.com/prettier/prettier,6,2026-11-30,0
 NPM,webpack,5.112.2,github.com/webpack/webpack,7.2,2026-12-05T20:54:04Z,62
-NPM,react-dom,19.1.10,github.com/react/react,,,1
+NPM,react-dom,19.1.10,github.com/react/react,7.3,2026-11-30,1
 NPM,@babel/core,7.29.17,github.com/babel/babel,6.9,2026-11-30,38
 NPM,babel-loader,10.1.1,github.com/babel/babel-loader,6.2,2026-11-30,6
 NPM,eslint-plugin-import,2.32.0,github.com/import-js/eslint-plugin-import,4.7,2026-11-30,125
@@ -42,9 +42,9 @@ NPM,babel-preset-env,1.7.0,github.com/babel/babel-preset-env,2.8,2026-11-30,77
 NPM,style-loader,4.0.0,github.com/webpack-contrib/style-loader,5.8,2026-11-30,0
 NPM,tslint,5.20.1,github.com/palantir/tslint,3.2,2026-11-30,41
 NPM,@babel/cli,7.29.17,github.com/babel/babel,6.9,2026-11-30,37
-NPM,lint-staged,17.7.0,github.com/lint-staged/lint-staged,,,4
+NPM,lint-staged,17.7.0,github.com/lint-staged/lint-staged,5.6,2026-12-28,4
 NPM,gulp,5.0.1,github.com/gulpjs/gulp,4.3,2026-11-30,143
-NPM,sass-loader,17.1.1,github.com/webpack/sass-loader,,,0
+NPM,sass-loader,17.1.1,github.com/webpack/sass-loader,5.6,2026-11-16,0
 NPM,commander,15.1.0,github.com/tj/commander.js,7.8,2026-11-30,0
 PYPI,numpy,2.5.4,github.com/numpy/numpy,8.7,2026-12-04T23:54:05Z,0
 PYPI,requests,2.34.2,github.com/psf/requests,7.7,2026-11-30,4
@@ -68,7 +68,7 @@ PYPI,six,1.17.0,github.com/benjaminp/six,3.7,2026-11-30,0
 PYPI,mypy,2.4.1,github.com/python/mypy,6.8,2026-11-23,5
 PYPI,python-dateutil,4.0.0,github.com/dateutil/dateutil,6.6,2026-11-30,1
 PYPI,beautifulsoup4,4.15.0,,,,2
-PYPI,coverage,7.17.2,github.com/coveragepy/coveragepy,,,0
+PYPI,coverage,7.17.2,github.com/coveragepy/coveragepy,7.9,2026-10-26,0
 PYPI,twine,7.0.0,github.com/pypa/twine,7.3,2026-11-30,26
 PYPI,urllib3,2.8.0,github.com/urllib3/urllib3,8.7,2026-12-02T06:46:54Z,0
 PYPI,rich,15.0.0,github.com/textualize/rich,6.4,2026-11-30,3
